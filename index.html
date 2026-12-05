@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>의천T의 파일명 좀 바꿔서 제출하세요.</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    /* 학교안심체 웹폰트 선언 (눈누 CDN 기반 + 로컬/기본 서체 폴백) */
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmisoTTF-R';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'HakgyoansimBareondotumR';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimBareondotumR.woff2') format('woff2');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'HakgyoansimNadeuriTTF-B';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimNadeuriTTF-B.woff2') format('woff2');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'HakgyoansimWoojuR';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimWoojuR.woff2') format('woff2');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'HakgyoansimDadokimTTF-R';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDadokimTTF-R.woff2') format('woff2');
+      font-weight: 400; font-style: normal;
+    }
+
+    :root {
+      --app-font: 'HakgyoansimBareondotumR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --font-scale: 1;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #d8e0ec;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --major: #e0e7ff; --major-t: #312e81;
+      --who: #e0f2fe; --who-t: #075985;
+      --when: #fef3c7; --when-t: #92400e;
+      --where: #dcfce7; --where-t: #166534;
+      --what: #ede9fe; --what-t: #5b21b6;
+      --how: #fce7f3; --how-t: #9d174d;
+      --why: #ffedd5; --why-t: #9a3412;
+      --custom: #f1f5f9; --custom-t: #1e293b;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fffbeb;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+    }
+
+    body.font-bareun { --app-font: 'HakgyoansimBareondotumR', 'Malgun Gothic', sans-serif; }
+    body.font-miso { --app-font: 'HakgyoansimDunggeunmisoTTF-R', 'Malgun Gothic', sans-serif; }
+    body.font-nadeuri { --app-font: 'HakgyoansimNadeuriTTF-B', 'Malgun Gothic', sans-serif; }
+    body.font-wooju { --app-font: 'HakgyoansimWoojuR', 'Malgun Gothic', sans-serif; }
+    body.font-dadokim { --app-font: 'HakgyoansimDadokimTTF-R', 'Malgun Gothic', sans-serif; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--app-font);
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+    header {
+      background: #ffffff;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .mode-badge {
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .mode-ai { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .mode-local { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .font-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px 9px;
+      min-height: 36px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .font-picker-wrap select {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      min-height: 28px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .scale-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px 6px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .scale-control button {
+      border: none;
+      background: transparent;
+      padding: 2px 7px;
+      min-height: 28px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      border-radius: 6px;
+    }
+    .scale-control button:hover {
+      background: #e2e8f0;
+    }
+    .scale-val {
+      min-width: 40px;
+      text-align: center;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 18px auto;
+      padding: 0 16px 52px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: clamp(15px, 2vw, 22px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .title-with-help {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .help-q-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .help-q-btn:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 13px;
+      min-height: 36px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      line-height: 1.3;
+      transition: all 0.14s ease;
+    }
+    button:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover:not(:disabled) { background: #1e40af; }
+    button.success { background: var(--success); color: #fff; border-color: var(--success); }
+    button.success:hover:not(:disabled) { background: #166534; }
+    button.outline-primary { color: var(--primary); border-color: #93c5fd; background: #eff6ff; }
+    button.outline-primary:hover:not(:disabled) { background: #dbeafe; }
+    button.star-btn { color: #92400e; border-color: #fcd34d; background: #fef3c7; font-weight: 800; }
+    button.star-btn:hover:not(:disabled) { background: #fde68a; border-color: #f59e0b; }
+    button.danger-outline { color: var(--danger); border-color: #fca5a5; background: #fff; }
+    button.danger-outline:hover:not(:disabled) { background: #fef2f2; }
+    button.sm { padding: 6px 11px; min-height: 32px; font-size: 0.84rem; border-radius: 8px; }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 11px;
+      min-height: 36px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      line-height: 1.4;
+    }
+    textarea {
+      min-height: 92px;
+    }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* 접이식 보조 서랍 */
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    details.drawer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    details.drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      min-height: 48px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      user-select: none;
+    }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    details.drawer summary::before {
+      content: '▸';
+      margin-right: 7px;
+      color: var(--primary);
+      font-weight: 900;
+    }
+    details.drawer[open] summary::before { content: '▾'; }
+    details.drawer[open] summary { border-bottom: 1px solid var(--border); }
+    .drawer-body {
+      padding: 15px 16px;
+      display: grid;
+      gap: 11px;
+    }
+
+    /* 위 -> 아래 3단 흐름 구역 */
+    .flow-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+    .flow-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .flow-step-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .preset-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .preset-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 12px;
+      min-height: 32px;
+      font-size: 0.84rem;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .preset-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .preset-chip.fav-chip {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+      font-weight: 800;
+    }
+    .preset-chip.fav-chip:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    /* 단계별 드롭다운 규칙 빌더 */
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .wizard-slot {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 11px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .wizard-slot.is-prefix {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+    .wizard-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .wizard-slot select, .wizard-slot input[type="text"] {
+      width: 100%;
+      min-height: 34px;
+      padding: 5px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .wizard-slot-del {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      min-height: 22px;
+      padding: 0 4px;
+      font-size: 0.9rem;
+    }
+    .wizard-slot-del:hover { color: var(--danger); background: transparent; }
+
+    .detail-options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 밝고 선명한 실시간 예시 박스 */
+    .preview-strip {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 12px 15px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-strip code {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #93c5fd;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      word-break: break-all;
+    }
+
+    /* 드롭존 및 진행 바 */
+    .drop-zone {
+      margin-top: 14px;
+      border: 2px dashed #94a3b8;
+      border-radius: 13px;
+      padding: 26px 16px;
+      min-height: 116px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .drop-zone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .drop-zone p { margin: 5px 0; font-size: 0.95rem; }
+    .progress-bar-wrap {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .progress-bar-wrap.active { display: flex; }
+
+    /* 결과 테이블 */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    tr.row-warn { background: var(--warn-bg); }
+    tr.row-warn td:first-child { border-left: 4px solid #f59e0b; }
+
+    .core-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.35;
+    }
+    .pill-owner { background: #e0f2fe; color: #075985; }
+    .pill-co { background: #e0e7ff; color: #312e81; }
+    .pill-topic { background: #ede9fe; color: #5b21b6; }
+    .pill-miss { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+    .pill-matched { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+
+    /* 후보 전환 및 공동 제작자 칩 */
+    .candidate-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cand-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .cand-btn {
+      padding: 4px 9px;
+      min-height: 28px;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 0;
+      background: #fff;
+      color: #1d4ed8;
+    }
+    .cand-btn:hover { background: #dbeafe; }
+    .cand-add-btn {
+      padding: 4px 8px;
+      min-height: 28px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: none;
+      border-left: 1px solid #bfdbfe;
+      border-radius: 0;
+      background: #eff6ff;
+      color: #312e81;
+    }
+    .cand-add-btn:hover { background: #e0e7ff; }
+    .cand-reset-btn {
+      padding: 3px 9px;
+      min-height: 26px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+    .cand-reset-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* 근거 및 실패 사유 뱃지 */
+    .reason-line {
+      margin-top: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      display: inline-block;
+      line-height: 1.45;
+    }
+    .reason-ok { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; }
+    .reason-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .inline-fix {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .inline-fix input {
+      padding: 6px 9px;
+      min-height: 34px;
+      font-size: 0.85rem;
+      width: 96px;
+      border-color: #fca5a5;
+    }
+    .name-input {
+      width: 100%;
+      min-width: 220px;
+      min-height: 38px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      border: 1px solid #93c5fd;
+      background: #f8fbff;
+    }
+    .name-input.warn-input {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .folder-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #312e81;
+      background: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+    .mini-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .tag-ai { background: #dbeafe; color: #1e40af; }
+    .tag-local { background: #f1f5f9; color: #334155; }
+
+    .miss-chip {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin: 2px;
+    }
+
+    .edit-panel {
+      margin-top: 9px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .edit-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .edit-panel label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .edit-panel input {
+      min-height: 32px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+    }
+    .team-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .team-member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #e0e7ff;
+      color: #312e81;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .team-member-chip button {
+      border: none;
+      background: rgba(255,255,255,0.75);
+      color: #b91c1c;
+      min-height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* 쉬운 말 ? 도움말 & 새 항목 추가 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      display: grid;
+      gap: 12px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+    .modal-body-text {
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.65;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 13px 15px;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 11px 14px;
+        gap: 8px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .container {
+        margin: 12px auto;
+        padding: 0 12px 44px;
+        gap: 14px;
+      }
+      .export-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .name-input {
+        min-width: 100%;
+      }
+      th, td {
+        padding: 9px 7px;
+      }
+    }
+  </style>
+</head>
+<body class="font-bareun">
+
+<header>
+  <div class="header-left">
+    <h1>📂 의천T의 파일명 좀 바꿔서 제출하세요. <span style="font-size:0.84rem; color:var(--muted);">v4.4</span></h1>
+    <span id="aiModeBadge" class="mode-badge mode-local">로컬 분석 모드</span>
+  </div>
+  <div class="header-actions">
+    <label class="font-picker-wrap" title="화면 글씨체 테마 선택">
+      <span>🔤 글씨체</span>
+      <select id="fontThemeSelect" onchange="onFontThemeChange()">
+        <option value="font-bareun">학교안심 바른돋움</option>
+        <option value="font-miso">학교안심 둥근미소</option>
+        <option value="font-nadeuri">학교안심 나들이</option>
+        <option value="font-wooju">학교안심 우레</option>
+        <option value="font-dadokim">학교안심 다독임</option>
+      </select>
+    </label>
+    <div class="scale-control" title="글씨 크기 및 화면 배율 조절">
+      <button type="button" onclick="adjustZoom(-0.08)" title="글씨·화면 작게">가-</button>
+      <span class="scale-val" id="zoomValueLabel">100%</span>
+      <button type="button" onclick="adjustZoom(0.08)" title="글씨·화면 크게">가+</button>
+      <button type="button" onclick="resetZoom()" title="기본 크기(100%)로 복원" style="font-size:0.78rem; color:var(--muted);">↺</button>
+    </div>
+    <button class="sm" onclick="toggleFocusView()" id="focusViewBtn">👁️ 옵션 숨기기</button>
+    <button class="danger-outline sm" onclick="resetAllSettings()" title="API 키, 명렬표, 규칙까지 모두 초기화">전체 초기화</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 보조 설정 서랍 (기본 접힘) -->
+  <div class="drawer-grid" id="drawerArea">
+    <!-- 서랍 1: Gemini AI 연결 -->
+    <details class="drawer" id="aiDrawer">
+      <summary>
+        <span>🤖 Gemini AI 연결 설정 (문맥·이미지 판독) <button type="button" class="help-q-btn" onclick="event.preventDefault(); event.stopPropagation(); openHelpModal('ai')" title="쉬운 설명 보기">?</button></span>
+        <span id="drawerAiHint" style="font-size:0.82rem; color:var(--muted);">키 미입력</span>
+      </summary>
+      <div class="drawer-body">
+        <div style="display:grid; grid-template-columns: 1fr auto; gap:8px;">
+          <input type="password" id="geminiApiKeyInput" placeholder="Gemini API 키 입력 (AIza...)" onchange="onAiConfigChange()" />
+          <select id="geminiModelSelect" onchange="onAiConfigChange()">
+            <option value="__auto__" selected>🔄 자동 순회 (키가 먹을 때까지 시도)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (기본 추천)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (경량·빠름)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (고정밀 추론)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview (3세대 프리뷰)</option>
+            <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (3.1 프로 프리뷰)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (2.0 플래시)</option>
+            <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite (2.0 경량)</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash (1.5 플래시)</option>
+            <option value="gemini-1.5-pro">gemini-1.5-pro (1.5 프로)</option>
+            <option value="__custom__">직접 모델명 입력</option>
+          </select>
+        </div>
+        <div id="customModelRow" style="display:none; gap:6px; align-items:center;">
+          <input type="text" id="customModelInput" placeholder="모델 ID 직접 입력 (예: gemini-2.5-flash)" style="flex:1;" onchange="onAiConfigChange()" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <label style="font-size:0.85rem; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+              <input type="checkbox" id="autoAiOnUpload" checked onchange="onAiConfigChange()" /> 업로드 시 자동 AI 판독
+            </label>
+            <label style="font-size:0.85rem; color:var(--primary); font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;" title="선택한 모델에서 404/429/권한 오류가 나면 다른 Gemini 모델로 자동 전환해 끝까지 시도합니다.">
+              <input type="checkbox" id="fallbackModelsOnFail" checked onchange="onAiConfigChange()" /> 실패 시 다른 모델 자동 순회
+            </label>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="sm" type="button" onclick="fetchAvailableModels()" title="내 API 키로 사용 가능한 모델 목록 불러오기">지원 모델 조회</button>
+            <button class="primary sm" id="reanalyzeAiBtn" onclick="runAiAnalysisOnAll()">전체 AI 재분석</button>
+            <button class="sm" onclick="clearApiKey()">키 삭제</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 서랍 2: 학생 명렬표 대조 -->
+    <details class="drawer" id="rosterDrawer">
+      <summary>
+        <span>📋 명렬표 대조 & 미제출자 확인 <button type="button" class="help-q-btn" onclick="event.preventDefault(); event.stopPropagation(); openHelpModal('roster')" title="쉬운 설명 보기">?</button></span>
+        <span id="drawerRosterHint" style="font-size:0.82rem; color:var(--muted);">0명 등록</span>
+      </summary>
+      <div class="drawer-body">
+        <textarea id="rosterTextarea" rows="4" placeholder="한 줄에 한 명씩 붙여넣기 (예: 10207 이서연)" oninput="onRosterInput()"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <label style="font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="autoFillFromRoster" checked onchange="onRosterInput()" /> 일치 시 빠진 학번·이름 자동 보완
+          </label>
+          <div style="display:flex; gap:6px;">
+            <button class="sm" onclick="copyMissingList()">미제출 복사</button>
+            <button class="sm danger-outline" onclick="clearRoster()">비우기</button>
+          </div>
+        </div>
+        <div id="rosterSummaryArea" style="font-size:0.86rem; background:#f8fafc; padding:10px 12px; border-radius:9px; border:1px solid var(--border);">
+          명렬표를 입력하면 제출/미제출 현황이 표시됩니다.
+        </div>
+      </div>
+    </details>
+
+    <!-- 서랍 3: 나만의 새 항목 관리 -->
+    <details class="drawer" id="customBtnDrawer">
+      <summary>
+        <span>🏷️ 내가 추가한 항목 관리 <button type="button" class="help-q-btn" onclick="event.preventDefault(); event.stopPropagation(); openHelpModal('custom')" title="쉬운 설명 보기">?</button></span>
+        <span id="drawerCustomHint" style="font-size:0.82rem; color:var(--muted);">0개</span>
+      </summary>
+      <div class="drawer-body">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <input type="text" id="customLabel" placeholder="항목 이름 (예: 영역, 교과, 소단원)" />
+          <input type="text" id="customSample" placeholder="홍길동 예시 (예: 인문지리, 사회, 기후변화)" />
+        </div>
+        <input type="text" id="customPrompt" placeholder="AI 추출 기준 (예: 문서 제목이나 상단 표에서 과목·영역·소단원 추출)" />
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="primary sm" onclick="saveCustomButton()">+ 새 항목 추가</button>
+        </div>
+        <div id="customItemsManageList" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 메인 1단: 파일명 규칙 & 업로드 (위 -> 아래 자연스러운 배치 흐름) -->
+  <section class="card">
+    <div class="card-title">
+      <span class="title-with-help">
+        1️⃣ 파일명 규칙 설정 & 문서 업로드
+        <button type="button" class="help-q-btn" onclick="openHelpModal('mainRule')" title="쉬운 설명 보기">?</button>
+      </span>
+      <button class="sm danger-outline" onclick="clearRule()">규칙 비우기</button>
+    </div>
+
+    <div id="ruleOptionArea">
+      <!-- 1층(가장 위): 자주 쓰는 조합 & ★ 내 즐겨찾기 -->
+      <div class="flow-box">
+        <div class="flow-box-header">
+          <span class="flow-step-title">
+            ① 자주 쓰는 조합 & ★ 내 즐겨찾기
+            <button type="button" class="help-q-btn" onclick="openHelpModal('presets')" title="쉬운 설명 보기">?</button>
+          </span>
+          <span style="font-size:0.8rem; color:var(--muted);">버튼을 한 번 누르면 아래 칸이 자동으로 맞춰집니다</span>
+        </div>
+        <div class="preset-chips-wrap">
+          <button type="button" class="preset-chip" onclick="applyQuickPresetKey('default_eval')">[수행평가]_연월일_학번_이름_주제</button>
+          <button type="button" class="preset-chip" onclick="applyQuickPresetKey('no_prefix')">연월일_학번_이름_주제</button>
+          <button type="button" class="preset-chip" onclick="applyQuickPresetKey('std_basic')">학번_이름_주제_문서형식</button>
+          <button type="button" class="preset-chip" onclick="applyQuickPresetKey('group_eval')">[수행평가]_연월일_모둠_주제</button>
+          <button type="button" class="preset-chip" onclick="applyQuickPresetKey('archive_cat')">연도_대분류_주제_문서형식</button>
+          <span id="userPresetArea" style="display:inline-flex; gap:6px; flex-wrap:wrap;"></span>
+        </div>
+      </div>
+
+      <!-- 2층(가운데): 칸별 항목 고르기 & 도구 버튼 (+ 항목 칸 추가, + 새 항목 추가, ★ 즐겨찾기 저장) -->
+      <div class="flow-box" style="background:#f8fbff; border-color:#bfdbfe;">
+        <div class="flow-box-header">
+          <span class="flow-step-title">
+            ② 칸별 항목 고르기 (순서대로 선택)
+            <button type="button" class="help-q-btn" onclick="openHelpModal('slots')" title="쉬운 설명 보기">?</button>
+          </span>
+          <div class="inline-group">
+            <button type="button" class="outline-primary sm" onclick="addWizardSlot()">+ 항목 칸 추가</button>
+            <button type="button" class="sm" onclick="openNewItemModal()">+ 새 항목 추가</button>
+            <button type="button" class="star-btn sm" onclick="saveCurrentAsPreset()">★ 현재 조합 즐겨찾기 저장</button>
+          </div>
+        </div>
+        <div class="wizard-grid" id="wizardGrid"></div>
+      </div>
+
+      <!-- 3층(아래): 함께 만든 사람 · 구분자 · 일련번호 -->
+      <div class="flow-box" style="margin-bottom:0;">
+        <div class="flow-box-header">
+          <span class="flow-step-title">
+            ③ 함께 만든 사람 · 구분자 · 일련번호
+            <button type="button" class="help-q-btn" onclick="openHelpModal('details')" title="쉬운 설명 보기">?</button>
+          </span>
+        </div>
+        <div class="detail-options-bar">
+          <div class="inline-group">
+            <label style="font-size:0.86rem; font-weight:700;">함께 만든 사람:</label>
+            <select id="coAuthorFormatSelect" onchange="onControlChange()" title="공동 작성자가 여러 명일 때 표기하는 방식">
+              <option value="id_name_comma">10315 홍길동, 10318 이몽룡</option>
+              <option value="id_name_under">10315_홍길동_10318_이몽룡</option>
+              <option value="names_only">홍길동_이몽룡 (이름만)</option>
+              <option value="names_comma">홍길동, 이몽룡 (이름만 콤마)</option>
+              <option value="lead_plus_n">10311 홍길동 외 1명</option>
+            </select>
+
+            <label style="font-size:0.86rem; font-weight:700; margin-left:4px;">구분자:</label>
+            <select id="separatorSelect" onchange="onControlChange()">
+              <option value="_">_ (언더바)</option>
+              <option value="-">- (하이픈)</option>
+              <option value=", ">, (콤마)</option>
+              <option value=" ">공백 (띄어쓰기)</option>
+              <option value="">없음</option>
+            </select>
+          </div>
+
+          <div class="inline-group">
+            <label style="font-size:0.86rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+              <input type="checkbox" id="numEnable" onchange="onControlChange()" /> 일련번호 붙이기
+            </label>
+            <select id="numPosition" onchange="onControlChange()">
+              <option value="prefix">맨 앞</option>
+              <option value="suffix">맨 뒤</option>
+            </select>
+            <select id="numDigits" onchange="onControlChange()">
+              <option value="2" selected>01, 02</option>
+              <option value="3">001, 002</option>
+              <option value="1">1, 2</option>
+            </select>
+            <input type="number" id="numStart" value="1" min="0" max="9999" style="width:68px;" onchange="onControlChange()" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 실시간 홍길동 기준 예시 -->
+    <div class="preview-strip">
+      <span>👀 실시간 예시 (홍길동 기준): <code id="sampleRulePreview">[수행평가]_261205_10315_홍길동_기후변화와_북극항로.hwpx</code></span>
+      <span style="font-size:0.83rem; color:#2563eb; font-weight:700;">칸을 고를 때마다 예시가 즉시 바뀝니다</span>
+    </div>
+
+    <!-- 파일 드롭존 -->
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <input type="file" id="fileInput" multiple style="display:none" onchange="handleFiles(this.files)" />
+      <p style="font-size:1.5rem; margin:0;">📄🖼️⬆️</p>
+      <p style="color:#0f172a;"><strong>문서나 이미지를 한꺼번에 끌어다 놓거나 클릭해서 선택하세요</strong></p>
+      <p style="font-size:0.85rem; color:var(--muted);">다수 파일 일괄 업로드 지원 · .txt, .md, .csv, .hwpx, .docx, .pptx, .png, .jpg, .webp 등</p>
+    </div>
+
+    <div class="progress-bar-wrap" id="progressBarWrap">
+      <span id="progressText">처리 준비 중...</span>
+      <span id="progressCount" style="font-weight:700;"></span>
+    </div>
+  </section>
+
+  <!-- 메인 2단: 결과 확인 & 파일 관리 · 내보내기 -->
+  <section class="card" id="resultCard" style="display:none;">
+    <div class="card-title">
+      <span class="title-with-help">
+        2️⃣ 판독 결과 확인 & 내보내기
+        <button type="button" class="help-q-btn" onclick="openHelpModal('results')" title="쉬운 설명 보기">?</button>
+      </span>
+      <div class="inline-group">
+        <span id="docCountBadge" class="pill">총 0건</span>
+        <span id="warnCountBadge" class="pill pill-miss" style="display:none;">확인 필요 0건</span>
+        <label style="font-size:0.86rem; font-weight:700; color:#b45309; cursor:pointer; margin-left:6px; display:inline-flex; align-items:center; gap:6px;">
+          <input type="checkbox" id="filterOnlyMissing" onchange="renderResults()" />
+          ⚠️ 확인 필요 항목만 보기
+        </label>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <div class="inline-group">
+        <button class="danger-outline sm" id="deleteSelectedBtn" onclick="deleteSelectedDocs()" disabled>🗑️ 선택 삭제 (0)</button>
+        <button class="sm" onclick="clearUploadedDocs()">목록 초기화</button>
+        <span style="color:#cbd5e1;">|</span>
+        <label style="font-size:0.86rem; font-weight:700;">📁 ZIP 폴더 묶음:</label>
+        <select id="zipGroupBySelect" onchange="onZipGroupChange()">
+          <option value="none">폴더 없이 한곳에</option>
+          <option value="classRoom">학년반별 폴더</option>
+          <option value="majorCategory">대분류·영역별 폴더</option>
+          <option value="docType">문서형식별 폴더</option>
+          <option value="schoolYear">학년도별 폴더</option>
+        </select>
+        <button class="outline-primary sm" onclick="reanalyzeAll(true)">🔄 규칙 재적용</button>
+      </div>
+
+      <div class="inline-group">
+        <button class="outline-primary" onclick="exportSubmissionCsv()">📊 CSV 대장 내보내기</button>
+        <button class="success" onclick="downloadAllZip()">📦 전체 ZIP 다운로드</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px; text-align:center;">
+              <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this.checked)" title="전체 선택/해제" />
+            </th>
+            <th style="width:52px;">번호</th>
+            <th style="width:200px;">원본 파일</th>
+            <th>판독된 주 제작자 · 공동 제작자 · 주제</th>
+            <th>생성된 새 파일명 (직접 수정 가능)</th>
+            <th style="width:84px;">저장</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- 쉬운 말 ? 도움말 모달 -->
+<div class="modal-backdrop" id="helpModalBackdrop" onclick="closeHelpModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3 id="helpModalTitle">💡 쉬운 설명</h3>
+      <button type="button" class="sm" onclick="closeHelpModal()">닫기 ✕</button>
+    </div>
+    <div class="modal-body-text" id="helpModalBody"></div>
+  </div>
+</div>
+
+<!-- + 새 항목 추가 모달 -->
+<div class="modal-backdrop" id="newItemModalBackdrop" onclick="closeNewItemModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>🏷️ 새 항목 만들기</h3>
+      <button type="button" class="sm" onclick="closeNewItemModal()">닫기 ✕</button>
+    </div>
+    <div style="font-size:0.88rem; color:var(--muted);">
+      기본 목록에 없는 새로운 칸(예: <strong>과목명</strong>, <strong>탐구영역</strong>, <strong>소단원</strong>, <strong>발표순서</strong>)을 만들어 드롭다운에 추가합니다.
+    </div>
+    <input type="text" id="modalCustomLabel" placeholder="항목 이름 (예: 탐구영역, 과목명, 소단원)" />
+    <input type="text" id="modalCustomSample" placeholder="홍길동 예시 값 (예: 인문지리, 사회, 기후변화)" />
+    <input type="text" id="modalCustomPrompt" placeholder="AI가 찾을 기준 (예: 문서 제목이나 상단 표에서 탐구영역·과목명·소단원 추출)" />
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" onclick="closeNewItemModal()">취소</button>
+      <button type="button" class="primary" onclick="submitNewItemFromModal()">+ 추가하고 목록에 넣기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const HELP_CONTENT = {
+    mainRule: {
+      title: '1️⃣ 파일명 규칙 설정 & 문서 업로드란?',
+      body: '학생들이 제각각 올린 파일 이름을 선생님이 원하는 똑같은 규칙으로 한 번에 바꿔주는 곳입니다.\n\n1. 위에서 원하는 파일 이름 순서를 고릅니다.\n2. 아래 점선 네모 칸에 파일을 한꺼번에 끌어다 놓으면 자동으로 이름이 바뀝니다.'
+    },
+    presets: {
+      title: '① 자주 쓰는 조합 & ★ 내 즐겨찾기',
+      body: '• 회색 버튼: 학교에서 가장 많이 쓰는 추천 이름 순서입니다. 한 번만 누르면 아래 칸이 자동으로 맞춰집니다.\n• 노란색 ★ 버튼: 내가 직접 만들어 저장해 둔 즐겨찾기입니다. 다음 번에 다시 들어와도 그대로 남아 있어 바로 꺼내 쓸 수 있습니다.'
+    },
+    slots: {
+      title: '② 칸별 항목 고르기 (순서대로 선택)',
+      body: '파일 이름을 왼쪽부터 어떤 순서로 붙일지 한 칸씩 고르는 곳입니다.\n\n• 1단계 · 머리말: 맨 앞에 붙일 말([수행평가], [과제] 등)을 고릅니다. 필요 없으면 [없음 (패스)]를 고르세요.\n• 2단계 이후: 연월일, 학번, 이름, 모둠, 주제 등을 순서대로 고르거나 [✏️ 직접 입력...]으로 원하는 글자를 넣을 수 있습니다.\n• + 항목 칸 추가: 칸이 더 필요할 때 누릅니다.\n• + 새 항목 추가: 목록에 없는 나만의 항목(예: 단원명)을 새로 만듭니다.\n• ★ 현재 조합 즐겨찾기 저장: 지금 맞춘 순서를 맨 위 즐겨찾기에 저장합니다.'
+    },
+    details: {
+      title: '③ 함께 만든 사람 · 구분자 · 일련번호',
+      body: '• 함께 만든 사람: 둘 이상이 같이 만든 과제일 때 이름을 어떻게 적을지 정합니다. (예: 10311 홍길동 외 1명, 10315 홍길동, 10318 이몽룡)\n• 구분자: 칸과 칸 사이에 넣을 기호입니다. 보통 _(언더바)나 -(하이픈)을 많이 씁니다.\n• 일련번호 붙이기: 파일 맨 앞이나 맨 뒤에 01, 02처럼 번호를 차례대로 붙여줍니다.'
+    },
+    ai: {
+      title: '🤖 Gemini AI 연결 설정이란?',
+      body: 'Google Gemini API 키를 한 번 넣어두면, 문서 속 내용을 AI가 직접 읽고 누가 진짜 제출자인지, 모둠원은 누구인지, 핵심 주제가 무엇인지 똑똑하게 찾아냅니다.\n\n• 사진이나 손글씨 활동지 이미지도 글자를 읽어냅니다.\n• 키가 없어도 기본 로컬 분석 모드로 작동합니다.'
+    },
+    roster: {
+      title: '📋 명렬표 대조 & 미제출자 확인이란?',
+      body: '우리 반 학생 명렬표(예: 10315 홍길동)를 붙여넣으면,\n\n1. 누가 냈고 누가 아직 안 냈는지 자동으로 알려줍니다.\n2. 문서에 학번이나 이름 중 하나만 적혀 있어도 명렬표와 비교해서 빠진 쪽을 자동으로 채워줍니다.'
+    },
+    custom: {
+      title: '🏷️ 내가 추가한 항목 관리란?',
+      body: '[+ 새 항목 추가]로 만든 나만의 항목들을 확인하거나 지울 수 있는 서랍입니다.'
+    },
+    results: {
+      title: '2️⃣ 판독 결과 확인 & 내보내기란?',
+      body: '• 바뀐 파일 이름을 한눈에 확인하고, 잘못 읽힌 부분이 있으면 [✏️ 수정]이나 이름 칸을 눌러 바로 고칠 수 있습니다.\n• 옵션을 바꾼 뒤 [🔄 규칙 재적용]을 누르면 이미 올린 파일들도 새 규칙대로 다시 바뀝니다.\n• [📦 전체 ZIP 다운로드]를 누르면 바뀐 이름 그대로 한 묶음 압축 파일로 내려받습니다.'
+    }
+  };
+
+  const DEFAULT_QUICK_ITEMS = [
+    { id: 'dateYYMMDD', cat: 'when', label: '연월일', sample: '261205', prompt: '작성/제출 날짜 6자리(YYMMDD)' },
+    { id: 'studentId', cat: 'who', label: '학번', sample: '10315', prompt: '실제 주 제작자(제출자)의 학번(예: 10315)' },
+    { id: 'name', cat: 'who', label: '이름', sample: '홍길동', prompt: '실제 주 제작자(제출자)의 이름' },
+    { id: 'groupName', cat: 'who', label: '모둠(모둠번호·모둠명)', sample: '3모둠', prompt: '모둠 번호나 모둠명(예: 1모둠, 3모둠, 독도지킴이)' },
+    { id: 'topic', cat: 'what', label: '주제', sample: '기후변화와_북극항로', prompt: '문서 본문의 핵심 주제(15자 이내)' },
+    { id: 'docType', cat: 'how', label: '문서형식', sample: '탐구보고서', prompt: '문서나 이미지의 형식(보고서, 소감문, 발표자료, 활동지 등)' },
+    { id: 'majorCategory', cat: 'major', label: '대분류', sample: '사회탐구', prompt: '문서 전체의 큰 주제 영역(예: 사회탐구, 생활안전, 과학탐구)' },
+    { id: 'schoolYear', cat: 'major', label: '학년도', sample: '2026학년도', prompt: '문서의 기준 학년도(예: 2026학년도)' },
+    { id: 'yearYYYY', cat: 'major', label: '연도(2026)', sample: '2026', prompt: '기준 연도 4자리' },
+    { id: 'classRoom', cat: 'where', label: '학년반', sample: '1학년3반', prompt: '주 제작자의 학년반(예: 1학년3반)' },
+    { id: 'purpose', cat: 'why', label: '활동목적', sample: '수행평가', prompt: '작성 목적(수행평가, 과제, 동아리활동 등)' }
+  ];
+
+  const STORAGE_KEY = 'w6_file_namer_v4_4';
+
+  const FALLBACK_MODEL_CANDIDATES = [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+    'gemini-2.5-pro',
+    'gemini-3-flash-preview',
+    'gemini-1.5-flash',
+    'gemini-1.5-pro'
+  ];
+  let discoveredModels = [];
+  let lastWorkingModel = '';
+
+  let state = {
+    apiKey: '',
+    model: '__auto__',
+    customModel: '',
+    fallbackModelsOnFail: true,
+    autoAiOnUpload: true,
+    focusView: false,
+    fontTheme: 'font-bareun',
+    fontScale: 1.0,
+    customItems: [],
+    wizardSlots: [
+      { mode: '[수행평가]', customText: '' },
+      { mode: 'dateYYMMDD', customText: '' },
+      { mode: 'studentId', customText: '' },
+      { mode: 'name', customText: '' },
+      { mode: 'topic', customText: '' }
+    ],
+    ruleTokens: [
+      { type: 'text', text: '[수행평가]' },
+      { type: 'field', fieldId: 'dateYYMMDD' },
+      { type: 'field', fieldId: 'studentId' },
+      { type: 'field', fieldId: 'name' },
+      { type: 'field', fieldId: 'topic' }
+    ],
+    separator: '_',
+    coAuthorFormat: 'id_name_comma',
+    numEnable: false,
+    numPosition: 'prefix',
+    numDigits: 2,
+    numStart: 1,
+    zipGroupBy: 'none',
+    userPresets: [],
+    rosterRawText: '',
+    autoFillFromRoster: true,
+    rosterList: [],
+    uploadedDocs: []
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+                 || JSON.parse(localStorage.getItem('w6_file_namer_v4_3'))
+                 || JSON.parse(localStorage.getItem('w6_file_namer_v4_1'));
+      if (saved) {
+        Object.assign(state, {
+          apiKey: saved.apiKey || '',
+          model: saved.model || '__auto__',
+          customModel: saved.customModel || '',
+          fallbackModelsOnFail: saved.fallbackModelsOnFail !== undefined ? !!saved.fallbackModelsOnFail : true,
+          autoAiOnUpload: saved.autoAiOnUpload !== undefined ? !!saved.autoAiOnUpload : true,
+          focusView: !!saved.focusView,
+          fontTheme: saved.fontTheme || 'font-bareun',
+          fontScale: typeof saved.fontScale === 'number' ? saved.fontScale : 1.0,
+          customItems: saved.customItems || [],
+          wizardSlots: Array.isArray(saved.wizardSlots) && saved.wizardSlots.length >= 2
+            ? saved.wizardSlots
+            : state.wizardSlots,
+          ruleTokens: Array.isArray(saved.ruleTokens)
+            ? saved.ruleTokens.flatMap(t => (t.type === 'field' && t.fieldId === 'coAuthors')
+                ? [{ type: 'field', fieldId: 'studentId' }, { type: 'field', fieldId: 'name' }]
+                : [t])
+            : state.ruleTokens,
+          separator: saved.separator !== undefined ? saved.separator : '_',
+          coAuthorFormat: saved.coAuthorFormat || 'id_name_comma',
+          numEnable: !!saved.numEnable,
+          numPosition: saved.numPosition || 'prefix',
+          numDigits: saved.numDigits || 2,
+          numStart: saved.numStart !== undefined ? saved.numStart : 1,
+          zipGroupBy: saved.zipGroupBy || 'none',
+          userPresets: saved.userPresets || [],
+          rosterRawText: saved.rosterRawText || '',
+          autoFillFromRoster: saved.autoFillFromRoster !== undefined ? !!saved.autoFillFromRoster : true
+        });
+      }
+    } catch (e) {
+      console.warn('설정 로드 오류:', e);
+    }
+
+    document.getElementById('geminiApiKeyInput').value = state.apiKey;
+    const modelSel = document.getElementById('geminiModelSelect');
+    const customInp = document.getElementById('customModelInput');
+    customInp.value = state.customModel || '';
+    if ([...modelSel.options].some(o => o.value === state.model)) {
+      modelSel.value = state.model;
+    } else {
+      modelSel.value = '__custom__';
+      customInp.value = state.model;
+    }
+    toggleCustomModelInputUI();
+    document.getElementById('autoAiOnUpload').checked = state.autoAiOnUpload;
+    document.getElementById('fallbackModelsOnFail').checked = state.fallbackModelsOnFail;
+    document.getElementById('fontThemeSelect').value = state.fontTheme;
+    document.getElementById('separatorSelect').value = state.separator;
+    const coSel = document.getElementById('coAuthorFormatSelect');
+    coSel.value = [...coSel.options].some(o => o.value === state.coAuthorFormat) ? state.coAuthorFormat : 'id_name_comma';
+    state.coAuthorFormat = coSel.value;
+    document.getElementById('numEnable').checked = state.numEnable;
+    document.getElementById('numPosition').value = state.numPosition;
+    document.getElementById('numDigits').value = String(state.numDigits);
+    document.getElementById('numStart').value = String(state.numStart);
+    document.getElementById('zipGroupBySelect').value = state.zipGroupBy;
+    document.getElementById('rosterTextarea').value = state.rosterRawText;
+    document.getElementById('autoFillFromRoster').checked = state.autoFillFromRoster;
+
+    state.rosterList = parseRosterText(state.rosterRawText);
+    applyFontThemeUI();
+    applyZoomUI();
+    applyFocusViewUI();
+    updateAiStatusUI();
+  }
+
+  function saveState() {
+    const toSave = {
+      apiKey: state.apiKey,
+      model: state.model,
+      customModel: state.customModel,
+      fallbackModelsOnFail: state.fallbackModelsOnFail,
+      autoAiOnUpload: state.autoAiOnUpload,
+      focusView: state.focusView,
+      fontTheme: state.fontTheme,
+      fontScale: state.fontScale,
+      customItems: state.customItems,
+      wizardSlots: state.wizardSlots,
+      ruleTokens: state.ruleTokens,
+      separator: state.separator,
+      coAuthorFormat: state.coAuthorFormat,
+      numEnable: state.numEnable,
+      numPosition: state.numPosition,
+      numDigits: state.numDigits,
+      numStart: state.numStart,
+      zipGroupBy: state.zipGroupBy,
+      userPresets: state.userPresets,
+      rosterRawText: state.rosterRawText,
+      autoFillFromRoster: state.autoFillFromRoster
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  }
+
+  /* 글씨 크기 및 화면 배율 조절 */
+  function adjustZoom(delta) {
+    const next = Math.min(1.36, Math.max(0.84, Math.round((state.fontScale + delta) * 100) / 100));
+    state.fontScale = next;
+    applyZoomUI();
+    saveState();
+  }
+
+  function resetZoom() {
+    state.fontScale = 1.0;
+    applyZoomUI();
+    saveState();
+  }
+
+  function applyZoomUI() {
+    document.documentElement.style.setProperty('--font-scale', String(state.fontScale));
+    const lbl = document.getElementById('zoomValueLabel');
+    if (lbl) lbl.textContent = `${Math.round(state.fontScale * 100)}%`;
+  }
+
+  /* 쉬운 말 ? 도움말 모달 */
+  function openHelpModal(topicKey) {
+    const info = HELP_CONTENT[topicKey] || { title: '💡 도움말', body: '안내 내용이 없습니다.' };
+    document.getElementById('helpModalTitle').textContent = info.title;
+    document.getElementById('helpModalBody').textContent = info.body;
+    document.getElementById('helpModalBackdrop').classList.add('open');
+  }
+
+  function closeHelpModal(e) {
+    if (e && e.target !== e.currentTarget) return;
+    document.getElementById('helpModalBackdrop').classList.remove('open');
+  }
+
+  /* + 새 항목 추가 모달 */
+  function openNewItemModal() {
+    document.getElementById('modalCustomLabel').value = '';
+    document.getElementById('modalCustomSample').value = '';
+    document.getElementById('modalCustomPrompt').value = '';
+    document.getElementById('newItemModalBackdrop').classList.add('open');
+    setTimeout(() => document.getElementById('modalCustomLabel').focus(), 40);
+  }
+
+  function closeNewItemModal(e) {
+    if (e && e.target !== e.currentTarget) return;
+    document.getElementById('newItemModalBackdrop').classList.remove('open');
+  }
+
+  function submitNewItemFromModal() {
+    const label = document.getElementById('modalCustomLabel').value.trim();
+    const sample = document.getElementById('modalCustomSample').value.trim() || label;
+    const promptText = document.getElementById('modalCustomPrompt').value.trim() || label;
+    if (!label) return alert('항목 이름을 입력해 주세요.');
+    const id = 'custom_' + Date.now();
+    state.customItems.push({ id, cat: 'custom', label, prompt: promptText, sample });
+
+    const emptyIdx = state.wizardSlots.findIndex((s, i) => i > 0 && s.mode === 'none');
+    if (emptyIdx !== -1) {
+      state.wizardSlots[emptyIdx] = { mode: id, customText: '' };
+    } else {
+      state.wizardSlots.push({ mode: id, customText: '' });
+    }
+    syncWizardToRuleTokens();
+    saveState();
+    closeNewItemModal();
+    renderAll();
+  }
+
+  function onFontThemeChange() {
+    state.fontTheme = document.getElementById('fontThemeSelect').value;
+    saveState();
+    applyFontThemeUI();
+  }
+
+  function applyFontThemeUI() {
+    document.body.className = state.fontTheme || 'font-bareun';
+  }
+
+  function toggleFocusView() {
+    state.focusView = !state.focusView;
+    saveState();
+    applyFocusViewUI();
+  }
+
+  function applyFocusViewUI() {
+    const drawerArea = document.getElementById('drawerArea');
+    const ruleOptionArea = document.getElementById('ruleOptionArea');
+    const btn = document.getElementById('focusViewBtn');
+    if (state.focusView) {
+      drawerArea.style.display = 'none';
+      ruleOptionArea.style.display = 'none';
+      btn.textContent = '👁️ 옵션 펼치기';
+    } else {
+      drawerArea.style.display = 'grid';
+      ruleOptionArea.style.display = 'block';
+      btn.textContent = '👁️ 옵션 숨기기';
+    }
+  }
+
+  function getDisplayModelLabel() {
+    if (state.model === '__auto__') {
+      return lastWorkingModel ? `자동순회 · 현재 ${lastWorkingModel}` : '자동 순회';
+    }
+    if (state.model === '__custom__') {
+      return state.customModel || '직접입력';
+    }
+    return state.model;
+  }
+
+  function toggleCustomModelInputUI() {
+    const selVal = document.getElementById('geminiModelSelect').value;
+    const row = document.getElementById('customModelRow');
+    if (row) row.style.display = selVal === '__custom__' ? 'flex' : 'none';
+  }
+
+  function updateAiStatusUI() {
+    const badge = document.getElementById('aiModeBadge');
+    const hint = document.getElementById('drawerAiHint');
+    if (state.apiKey && state.apiKey.trim().length > 10) {
+      const label = getDisplayModelLabel();
+      badge.textContent = `Gemini 연결됨 (${label})`;
+      badge.className = 'mode-badge mode-ai';
+      hint.textContent = `연결됨 (${label})`;
+    } else {
+      badge.textContent = '로컬 분석 모드';
+      badge.className = 'mode-badge mode-local';
+      hint.textContent = '키 미입력 (로컬 동작)';
+    }
+  }
+
+  function onAiConfigChange() {
+    const prevKey = state.apiKey;
+    state.apiKey = document.getElementById('geminiApiKeyInput').value.trim();
+    if (prevKey !== state.apiKey) {
+      lastWorkingModel = '';
+      discoveredModels = [];
+    }
+    state.model = document.getElementById('geminiModelSelect').value;
+    state.customModel = document.getElementById('customModelInput').value.trim();
+    state.autoAiOnUpload = document.getElementById('autoAiOnUpload').checked;
+    state.fallbackModelsOnFail = document.getElementById('fallbackModelsOnFail').checked;
+    toggleCustomModelInputUI();
+    updateAiStatusUI();
+    saveState();
+  }
+
+  async function fetchAvailableModels(silent = false) {
+    const key = (document.getElementById('geminiApiKeyInput').value || state.apiKey || '').trim();
+    if (!key) {
+      if (!silent) alert('먼저 Gemini API 키를 입력해 주세요.');
+      return [];
+    }
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      if (!res.ok) {
+        if (!silent) {
+          const errText = await res.text();
+          alert(`모델 목록 조회 실패 (HTTP ${res.status}): ${errText.slice(0, 140)}`);
+        }
+        return [];
+      }
+      const data = await res.json();
+      const models = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|aqa|tts|audio|robotics/i.test(name));
+      if (!models.length) {
+        if (!silent) alert('generateContent를 지원하는 Gemini 모델이 없습니다.');
+        return [];
+      }
+
+      discoveredModels = models;
+      const sel = document.getElementById('geminiModelSelect');
+      const currentVal = sel.value;
+      const customOpt = [...sel.options].find(o => o.value === '__custom__');
+      [...sel.options].forEach(o => {
+        if (o.value !== '__auto__' && o.value !== '__custom__') o.remove();
+      });
+      models.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        if (customOpt) sel.insertBefore(opt, customOpt);
+        else sel.appendChild(opt);
+      });
+      if (currentVal === '__auto__' || currentVal === '__custom__' || models.includes(currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = '__auto__';
+      }
+      toggleCustomModelInputUI();
+      onAiConfigChange();
+      if (!silent) {
+        alert(`내 키로 사용 가능한 모델 ${models.length}개를 불러왔습니다:\n` + models.join(', '));
+      }
+      return models;
+    } catch (err) {
+      if (!silent) alert('모델 목록 조회 중 오류: ' + (err.message || err));
+      return [];
+    }
+  }
+
+  function clearApiKey() {
+    state.apiKey = '';
+    document.getElementById('geminiApiKeyInput').value = '';
+    updateAiStatusUI();
+    saveState();
+  }
+
+  function setProgress(text, countStr = '', active = true) {
+    const wrap = document.getElementById('progressBarWrap');
+    document.getElementById('progressText').textContent = text;
+    document.getElementById('progressCount').textContent = countStr;
+    if (active) wrap.classList.add('active');
+    else wrap.classList.remove('active');
+  }
+
+  function parseRosterText(raw) {
+    if (!raw || !raw.trim()) return [];
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const list = [];
+    const seen = new Set();
+
+    for (const line of lines) {
+      const cleaned = line.replace(/[\t,|/]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const sidMatch = cleaned.match(/\b(\d{4,6})\b/);
+      const nameMatch = cleaned.match(/([가-힣]{2,5})/);
+      if (sidMatch && nameMatch) {
+        const key = `${sidMatch[1]}_${nameMatch[1]}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          list.push({ studentId: sidMatch[1], name: nameMatch[1] });
+        }
+      } else if (sidMatch) {
+        if (!seen.has(sidMatch[1])) {
+          seen.add(sidMatch[1]);
+          list.push({ studentId: sidMatch[1], name: '' });
+        }
+      } else if (nameMatch) {
+        if (!seen.has(nameMatch[1])) {
+          seen.add(nameMatch[1]);
+          list.push({ studentId: '', name: nameMatch[1] });
+        }
+      }
+    }
+    return list;
+  }
+
+  function onRosterInput() {
+    state.rosterRawText = document.getElementById('rosterTextarea').value;
+    state.autoFillFromRoster = document.getElementById('autoFillFromRoster').checked;
+    state.rosterList = parseRosterText(state.rosterRawText);
+    saveState();
+    reanalyzeAll();
+  }
+
+  function clearRoster() {
+    document.getElementById('rosterTextarea').value = '';
+    onRosterInput();
+  }
+
+  /* 원본 작성자(members) 배열을 보존해 규칙 재적용 시 꼬이지 않도록 동기화 */
+  function ensureDocMembers(doc) {
+    if (!Array.isArray(doc.members)) {
+      doc.members = Array.isArray(doc.selectedTeam)
+        ? doc.selectedTeam.map(m => ({ studentId: (m.studentId || '').trim(), name: (m.name || '').trim() }))
+        : [];
+    }
+    if (!doc.members.length) {
+      const sid = (doc.extracted.studentId || '').trim();
+      const nm = (doc.extracted.name || '').trim();
+      if (sid || nm) doc.members = [{ studentId: sid, name: nm }];
+    }
+    doc.selectedTeam = doc.members;
+  }
+
+  function applyRosterCrossCheck(doc) {
+    doc.rosterMatched = false;
+    doc.rosterAutoFilled = false;
+    if (!state.rosterList.length) return;
+
+    const sid = (doc.extracted.studentId || '').trim();
+    const nm = (doc.extracted.name || '').trim();
+
+    let found = null;
+    if (sid && nm) {
+      found = state.rosterList.find(r => r.studentId === sid && r.name === nm)
+           || state.rosterList.find(r => r.studentId === sid);
+    } else if (sid) {
+      found = state.rosterList.find(r => r.studentId === sid);
+    } else if (nm) {
+      const sameNames = state.rosterList.filter(r => r.name === nm);
+      if (sameNames.length === 1) found = sameNames[0];
+    }
+
+    if (found) {
+      doc.rosterMatched = true;
+      if (state.autoFillFromRoster) {
+        if (!sid && found.studentId) {
+          doc.extracted.studentId = found.studentId;
+          doc.rosterAutoFilled = true;
+          if (!doc.extracted.classRoom && found.studentId.length >= 4) {
+            doc.extracted.classRoom = `${found.studentId[0]}학년${parseInt(found.studentId.slice(1, 3), 10)}반`;
+          }
+        }
+        if (!nm && found.name) {
+          doc.extracted.name = found.name;
+          doc.rosterAutoFilled = true;
+        }
+        if (Array.isArray(doc.members) && doc.members.length > 0) {
+          doc.members[0] = {
+            studentId: (doc.extracted.studentId || '').trim(),
+            name: (doc.extracted.name || '').trim()
+          };
+        }
+      }
+    }
+  }
+
+  function renderRosterDashboard() {
+    const total = state.rosterList.length;
+    document.getElementById('drawerRosterHint').textContent = `${total}명 등록`;
+    const area = document.getElementById('rosterSummaryArea');
+
+    if (!total) {
+      area.innerHTML = '명렬표를 입력하면 제출/미제출 현황이 표시됩니다.';
+      return;
+    }
+
+    const submittedKeys = new Set();
+    state.uploadedDocs.forEach(doc => {
+      ensureDocMembers(doc);
+      if (doc.extracted.studentId) submittedKeys.add(`id:${doc.extracted.studentId.trim()}`);
+      if (doc.extracted.name) submittedKeys.add(`nm:${doc.extracted.name.trim()}`);
+      doc.members.forEach(m => {
+        if (m.studentId) submittedKeys.add(`id:${String(m.studentId).trim()}`);
+        if (m.name) submittedKeys.add(`nm:${String(m.name).trim()}`);
+      });
+    });
+
+    const missing = [];
+    let subCount = 0;
+    state.rosterList.forEach(s => {
+      const byId = s.studentId && submittedKeys.has(`id:${s.studentId}`);
+      const byNm = s.name && submittedKeys.has(`nm:${s.name}`);
+      if (byId || byNm) subCount++;
+      else missing.push(s);
+    });
+
+    const missHtml = missing.length
+      ? missing.map(m => `<span class="miss-chip">${m.studentId} ${m.name}</span>`).join('')
+      : '<strong style="color:var(--success);">전원 제출 완료!</strong>';
+
+    area.innerHTML = `
+      <div style="margin-bottom:5px;">전체 <strong>${total}명</strong> · 제출 <strong>${subCount}명</strong> · 미제출 <strong style="color:var(--danger);">${missing.length}명</strong></div>
+      <div>${missHtml}</div>
+    `;
+  }
+
+  function copyMissingList() {
+    if (!state.rosterList.length) return alert('먼저 명렬표를 입력해 주세요.');
+    const submittedKeys = new Set();
+    state.uploadedDocs.forEach(doc => {
+      ensureDocMembers(doc);
+      if (doc.extracted.studentId) submittedKeys.add(`id:${doc.extracted.studentId.trim()}`);
+      if (doc.extracted.name) submittedKeys.add(`nm:${doc.extracted.name.trim()}`);
+      doc.members.forEach(m => {
+        if (m.studentId) submittedKeys.add(`id:${String(m.studentId).trim()}`);
+        if (m.name) submittedKeys.add(`nm:${String(m.name).trim()}`);
+      });
+    });
+    const missing = state.rosterList.filter(s => {
+      const byId = s.studentId && submittedKeys.has(`id:${s.studentId}`);
+      const byNm = s.name && submittedKeys.has(`nm:${s.name}`);
+      return !(byId || byNm);
+    });
+    const text = missing.length ? missing.map(m => `${m.studentId} ${m.name}`.trim()).join('\n') : '미제출자 없음';
+    navigator.clipboard.writeText(text).then(() => alert(`미제출자 ${missing.length}명 복사 완료`));
+  }
+
+  function formatCoAuthorsString(doc) {
+    ensureDocMembers(doc);
+    const team = doc.members;
+    const leadSid = (team[0]?.studentId || doc.extracted.studentId || '').trim();
+    const leadName = (team[0]?.name || doc.extracted.name || '').trim();
+    const leadLabel = [leadSid, leadName].filter(Boolean).join(' ') || '미확인';
+
+    const fmt = state.coAuthorFormat || 'id_name_comma';
+    if (fmt === 'id_name_comma') {
+      const pairs = team.map(m => {
+        const s = (m.studentId || '').trim();
+        const n = (m.name || '').trim();
+        return [s, n].filter(Boolean).join(' ');
+      }).filter(Boolean);
+      return pairs.length ? pairs.join(', ') : '미확인';
+    }
+    if (fmt === 'id_name_under') {
+      const pairs = team.map(m => {
+        const s = (m.studentId || '').trim();
+        const n = (m.name || '').trim();
+        return [s, n].filter(Boolean).join('_');
+      }).filter(Boolean);
+      return pairs.length ? pairs.join('_') : '미확인';
+    }
+    if (fmt === 'names_only') {
+      const names = team.map(m => (m.name || m.studentId || '').trim()).filter(Boolean);
+      return names.length ? names.join('_') : '미확인';
+    }
+    if (fmt === 'names_comma') {
+      const names = team.map(m => (m.name || m.studentId || '').trim()).filter(Boolean);
+      return names.length ? names.join(', ') : '미확인';
+    }
+    if (fmt === 'lead_plus_n') {
+      const extraCount = Math.max(0, team.length - 1);
+      return extraCount > 0 ? `${leadLabel} 외 ${extraCount}명` : leadLabel;
+    }
+    const pairs = team.map(m => [m.studentId, m.name].filter(Boolean).join(' ')).filter(Boolean);
+    return pairs.length ? pairs.join(', ') : '미확인';
+  }
+
+  function getAllItems() {
+    return [...DEFAULT_QUICK_ITEMS, ...state.customItems];
+  }
+  function findItemById(id) {
+    return getAllItems().find(i => i.id === id);
+  }
+
+  function syncWizardToRuleTokens() {
+    const tokens = [];
+    state.wizardSlots.forEach(slot => {
+      if (!slot || slot.mode === 'none') return;
+      if (slot.mode === 'custom') {
+        const txt = (slot.customText || '').trim();
+        if (txt) tokens.push({ type: 'text', text: txt });
+      } else if (slot.mode.startsWith('[')) {
+        tokens.push({ type: 'text', text: slot.mode });
+      } else {
+        tokens.push({ type: 'field', fieldId: slot.mode });
+      }
+    });
+    state.ruleTokens = tokens;
+  }
+
+  function renderPalette() {
+    document.getElementById('drawerCustomHint').textContent = `${state.customItems.length}개`;
+    const presetArea = document.getElementById('userPresetArea');
+    presetArea.innerHTML = state.userPresets.map((p, idx) => `
+      <button type="button" class="preset-chip fav-chip" onclick="applyUserPreset(${idx})" title="저장한 즐겨찾기 불러오기">
+        ★ ${p.name}
+        <span onclick="event.stopPropagation(); deleteUserPreset(${idx})" style="margin-left:4px; color:#dc2626;" title="즐겨찾기 삭제">×</span>
+      </button>
+    `).join('');
+
+    const manageList = document.getElementById('customItemsManageList');
+    if (manageList) {
+      manageList.innerHTML = state.customItems.length
+        ? state.customItems.map(item => `
+            <span class="pill" style="display:inline-flex; align-items:center; gap:6px;">
+              ${item.label} <span style="color:var(--muted); font-weight:400;">(${item.sample})</span>
+              <button type="button" onclick="deleteCustomItem('${item.id}')" style="border:none; background:transparent; color:var(--danger); min-height:20px; padding:0 4px;">×</button>
+            </span>
+          `).join('')
+        : '<span style="font-size:0.83rem; color:var(--muted);">아직 추가한 새 항목이 없습니다.</span>';
+    }
+  }
+
+  function clearRule() {
+    state.wizardSlots = [
+      { mode: 'none', customText: '' },
+      { mode: 'none', customText: '' },
+      { mode: 'none', customText: '' },
+      { mode: 'none', customText: '' }
+    ];
+    syncWizardToRuleTokens();
+    saveState();
+    renderAll();
+  }
+
+  function onControlChange() {
+    state.separator = document.getElementById('separatorSelect').value;
+    state.coAuthorFormat = document.getElementById('coAuthorFormatSelect').value;
+    state.numEnable = document.getElementById('numEnable').checked;
+    state.numPosition = document.getElementById('numPosition').value;
+    state.numDigits = parseInt(document.getElementById('numDigits').value, 10) || 2;
+    state.numStart = parseInt(document.getElementById('numStart').value, 10);
+    if (isNaN(state.numStart) || state.numStart < 0) state.numStart = 1;
+    saveState();
+    renderAll();
+  }
+
+  function saveCurrentAsPreset() {
+    syncWizardToRuleTokens();
+    if (!state.ruleTokens.length) return alert('최소 한 개 이상의 항목을 선택해 주세요.');
+    const name = prompt('★ 즐겨찾기에 저장할 이름을 입력하세요 (예: 1학년 수행평가):');
+    if (!name || !name.trim()) return;
+    state.userPresets.push({
+      name: name.trim(),
+      slots: JSON.parse(JSON.stringify(state.wizardSlots)),
+      tokens: JSON.parse(JSON.stringify(state.ruleTokens)),
+      separator: state.separator,
+      coAuthorFormat: state.coAuthorFormat
+    });
+    saveState();
+    renderPalette();
+  }
+
+  function applyUserPreset(idx) {
+    const p = state.userPresets[idx];
+    if (!p) return;
+    if (Array.isArray(p.slots)) {
+      state.wizardSlots = JSON.parse(JSON.stringify(p.slots));
+    } else if (Array.isArray(p.tokens)) {
+      state.wizardSlots = p.tokens.map(t => t.type === 'field'
+        ? { mode: t.fieldId, customText: '' }
+        : { mode: 'custom', customText: t.text || '' });
+    }
+    if (p.separator !== undefined) {
+      state.separator = p.separator;
+      document.getElementById('separatorSelect').value = state.separator;
+    }
+    if (p.coAuthorFormat) {
+      state.coAuthorFormat = p.coAuthorFormat;
+      document.getElementById('coAuthorFormatSelect').value = state.coAuthorFormat;
+    }
+    syncWizardToRuleTokens();
+    saveState();
+    renderAll();
+  }
+
+  function deleteUserPreset(idx) {
+    state.userPresets.splice(idx, 1);
+    saveState();
+    renderPalette();
+  }
+
+  function saveCustomButton() {
+    const label = document.getElementById('customLabel').value.trim();
+    const promptText = document.getElementById('customPrompt').value.trim() || label;
+    const sample = document.getElementById('customSample').value.trim() || label;
+    if (!label) return alert('항목 이름을 입력해 주세요.');
+    const id = 'custom_' + Date.now();
+    state.customItems.push({ id, cat: 'custom', label, prompt: promptText, sample });
+    document.getElementById('customLabel').value = '';
+    document.getElementById('customPrompt').value = '';
+    document.getElementById('customSample').value = '';
+    const emptyIdx = state.wizardSlots.findIndex((s, i) => i > 0 && s.mode === 'none');
+    if (emptyIdx !== -1) {
+      state.wizardSlots[emptyIdx] = { mode: id, customText: '' };
+    } else {
+      state.wizardSlots.push({ mode: id, customText: '' });
+    }
+    syncWizardToRuleTokens();
+    saveState();
+    renderAll();
+  }
+
+  function deleteCustomItem(id) {
+    state.customItems = state.customItems.filter(i => i.id !== id);
+    state.wizardSlots.forEach(s => {
+      if (s.mode === id) {
+        s.mode = 'none';
+        s.customText = '';
+      }
+    });
+    syncWizardToRuleTokens();
+    saveState();
+    renderAll();
+  }
+
+  function onWizardSlotModeChange(idx, modeVal) {
+    if (!state.wizardSlots[idx]) return;
+    state.wizardSlots[idx].mode = modeVal;
+    if (modeVal !== 'custom') state.wizardSlots[idx].customText = '';
+    syncWizardToRuleTokens();
+    saveState();
+    renderRuleStage();
+  }
+
+  function onWizardSlotCustomInput(idx, val) {
+    if (!state.wizardSlots[idx]) return;
+    state.wizardSlots[idx].customText = val;
+    syncWizardToRuleTokens();
+    saveState();
+    updateLiveSamplePreview();
+  }
+
+  function addWizardSlot() {
+    state.wizardSlots.push({ mode: 'none', customText: '' });
+    syncWizardToRuleTokens();
+    saveState();
+    renderRuleStage();
+  }
+
+  function removeWizardSlot(idx) {
+    if (state.wizardSlots.length <= 2) return;
+    state.wizardSlots.splice(idx, 1);
+    syncWizardToRuleTokens();
+    saveState();
+    renderRuleStage();
+  }
+
+  function applyQuickPresetKey(key) {
+    const presetMap = {
+      default_eval: [
+        { mode: '[수행평가]', customText: '' },
+        { mode: 'dateYYMMDD', customText: '' },
+        { mode: 'studentId', customText: '' },
+        { mode: 'name', customText: '' },
+        { mode: 'topic', customText: '' }
+      ],
+      no_prefix: [
+        { mode: 'none', customText: '' },
+        { mode: 'dateYYMMDD', customText: '' },
+        { mode: 'studentId', customText: '' },
+        { mode: 'name', customText: '' },
+        { mode: 'topic', customText: '' }
+      ],
+      std_basic: [
+        { mode: 'none', customText: '' },
+        { mode: 'studentId', customText: '' },
+        { mode: 'name', customText: '' },
+        { mode: 'topic', customText: '' },
+        { mode: 'docType', customText: '' }
+      ],
+      group_eval: [
+        { mode: '[수행평가]', customText: '' },
+        { mode: 'dateYYMMDD', customText: '' },
+        { mode: 'groupName', customText: '' },
+        { mode: 'topic', customText: '' }
+      ],
+      archive_cat: [
+        { mode: 'none', customText: '' },
+        { mode: 'yearYYYY', customText: '' },
+        { mode: 'majorCategory', customText: '' },
+        { mode: 'topic', customText: '' },
+        { mode: 'docType', customText: '' }
+      ]
+    };
+    if (!presetMap[key]) return;
+    state.wizardSlots = JSON.parse(JSON.stringify(presetMap[key]));
+    syncWizardToRuleTokens();
+    saveState();
+    renderRuleStage();
+  }
+
+  function updateLiveSamplePreview() {
+    const sampleData = {};
+    getAllItems().forEach(i => { sampleData[i.id] = i.sample; });
+    document.getElementById('sampleRulePreview').textContent = buildFileName(sampleData, 'hwpx', 0);
+  }
+
+  function renderRuleStage() {
+    syncWizardToRuleTokens();
+    const grid = document.getElementById('wizardGrid');
+    const allFields = getAllItems();
+    const prefixOptions = [
+      { value: 'none', label: '없음 (패스)' },
+      { value: '[수행평가]', label: '[수행평가]' },
+      { value: '[과제]', label: '[과제]' },
+      { value: '[동아리]', label: '[동아리]' },
+      { value: '[활동지]', label: '[활동지]' },
+      { value: 'custom', label: '✏️ 직접 입력...' }
+    ];
+
+    grid.innerHTML = state.wizardSlots.map((slot, idx) => {
+      const isPrefix = idx === 0;
+      const stepTitle = isPrefix ? '1단계 · 머리말 선택' : `${idx + 1}단계 · 다음 항목`;
+      let optionsHtml = '';
+      if (isPrefix) {
+        optionsHtml = prefixOptions.map(opt =>
+          `<option value="${opt.value}" ${slot.mode === opt.value ? 'selected' : ''}>${opt.label}</option>`
+        ).join('');
+      } else {
+        optionsHtml = `
+          <option value="none" ${slot.mode === 'none' ? 'selected' : ''}>없음 (패스)</option>
+          ${allFields.map(f => `<option value="${f.id}" ${slot.mode === f.id ? 'selected' : ''}>${f.label}</option>`).join('')}
+          <option value="custom" ${slot.mode === 'custom' ? 'selected' : ''}>✏️ 직접 입력...</option>
+        `;
+      }
+
+      const customInputHtml = slot.mode === 'custom'
+        ? `<input type="text" placeholder="${isPrefix ? '머리말 입력 (예: [사회])' : '고정 글자 입력'}" value="${(slot.customText || '').replace(/"/g, '&quot;')}" oninput="onWizardSlotCustomInput(${idx}, this.value)" />`
+        : '';
+
+      const delBtnHtml = idx >= 2
+        ? `<button type="button" class="wizard-slot-del" onclick="removeWizardSlot(${idx})" title="칸 삭제">×</button>`
+        : '';
+
+      return `
+        <div class="wizard-slot ${isPrefix ? 'is-prefix' : ''}">
+          <div class="wizard-slot-head">
+            <span>${stepTitle}</span>
+            ${delBtnHtml}
+          </div>
+          <select onchange="onWizardSlotModeChange(${idx}, this.value)">
+            ${optionsHtml}
+          </select>
+          ${customInputHtml}
+        </div>
+      `;
+    }).join('');
+
+    updateLiveSamplePreview();
+  }
+
+  function sanitizeFileName(name) {
+    return name.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildFileName(docOrMap, ext, docIndex = 0) {
+    const isDocObj = docOrMap && typeof docOrMap === 'object' && 'extracted' in docOrMap;
+    const doc = isDocObj ? docOrMap : null;
+    if (doc) ensureDocMembers(doc);
+    const extractedMap = isDocObj ? (docOrMap.extracted || {}) : (docOrMap || {});
+    const hasMultiTeam = doc && Array.isArray(doc.members) && doc.members.length > 1;
+    const combinedTeamStr = hasMultiTeam ? formatCoAuthorsString(doc) : '';
+
+    let parts = [];
+    if (!state.ruleTokens.length) {
+      parts = ['새문서'];
+    } else {
+      let skipNextNameOrId = false;
+      for (let i = 0; i < state.ruleTokens.length; i++) {
+        const tok = state.ruleTokens[i];
+        if (tok.type === 'text') {
+          parts.push(tok.text);
+          continue;
+        }
+        if (hasMultiTeam && (tok.fieldId === 'studentId' || tok.fieldId === 'name')) {
+          if (skipNextNameOrId) {
+            skipNextNameOrId = false;
+            continue;
+          }
+          const nextTok = state.ruleTokens[i + 1];
+          if (nextTok && nextTok.type === 'field' &&
+              ((tok.fieldId === 'studentId' && nextTok.fieldId === 'name') ||
+               (tok.fieldId === 'name' && nextTok.fieldId === 'studentId'))) {
+            skipNextNameOrId = true;
+          }
+          parts.push(combinedTeamStr);
+          continue;
+        }
+        const val = extractedMap[tok.fieldId];
+        parts.push((val && String(val).trim()) ? String(val).trim() : '미확인');
+      }
+    }
+
+    if (state.numEnable) {
+      const seqStr = String(state.numStart + docIndex).padStart(state.numDigits, '0');
+      if (state.numPosition === 'prefix') parts.unshift(seqStr);
+      else parts.push(seqStr);
+    }
+
+    const cleanBase = sanitizeFileName(parts.join(state.separator)) || '이름없음';
+    return ext ? `${cleanBase}.${ext}` : cleanBase;
+  }
+
+  function isImageFile(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    return ['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext) || (file.type && file.type.startsWith('image/'));
+  }
+
+  function prepareImageForAi(file, maxDim = 1600) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
+      };
+      img.onerror = err => {
+        URL.revokeObjectURL(url);
+        reject(err);
+      };
+      img.src = url;
+    });
+  }
+
+  async function extractTextFromFile(file) {
+    if (isImageFile(file)) return '';
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (['txt', 'md', 'csv', 'json', 'html'].includes(ext)) {
+      return await file.text();
+    }
+    if (['hwpx', 'docx', 'pptx'].includes(ext) && window.JSZip) {
+      try {
+        const zip = await JSZip.loadAsync(file);
+        let combined = '';
+        const xmlFiles = Object.keys(zip.files).filter(name =>
+          name.endsWith('.xml') && (name.includes('section') || name.includes('document') || name.includes('slide'))
+        );
+        for (const xf of xmlFiles.slice(0, 8)) {
+          const xmlText = await zip.files[xf].async('string');
+          const plain = xmlText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+          combined += '\n' + plain;
+        }
+        return combined.trim();
+      } catch (e) {
+        console.warn('XML 파싱 실패:', e);
+      }
+    }
+    return '';
+  }
+
+  function buildContextualExcerpt(text, maxTotal = 6000) {
+    if (!text || text.length <= maxTotal) return text;
+    const headLen = Math.floor(maxTotal * 0.65);
+    const tailLen = maxTotal - headLen;
+    return `${text.slice(0, headLen)}\n\n... [중간 본문 생략] ...\n\n${text.slice(-tailLen)}`;
+  }
+
+  function analyzeContentLocally(origName, contentText, imageMode = false) {
+    const cleanText = (contentText || '').trim();
+    const fullSource = `${origName}\n${cleanText}`;
+    const now = new Date();
+    const yyyy = String(now.getFullYear());
+    const yy = yyyy.slice(-2);
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+
+    const yearMatch = fullSource.match(/(202[0-9])\s*학년도/);
+    const explicitYear = fullSource.match(/\b(202[0-9])\b/);
+    const detectedYYYY = yearMatch ? yearMatch[1] : (explicitYear ? explicitYear[1] : yyyy);
+
+    const allSidMatches = [...fullSource.matchAll(/\b([1-3][0-1][0-9][0-3][0-9])\b/g)].map(m => m[1]);
+    const uniqueSids = [...new Set(allSidMatches)];
+    const studentId = uniqueSids[0] || '';
+
+    let name = '';
+    const labeledName = fullSource.match(/(?:제출자|작성자|이름|성명)\s*[:：]?\s*([가-힣]{2,4})/);
+    const nearSidAfter = studentId ? fullSource.match(new RegExp(studentId + '\\s*([가-힣]{2,4})')) : null;
+    const nearSidBefore = studentId ? fullSource.match(new RegExp('([가-힣]{2,4})\\s*' + studentId)) : null;
+
+    if (labeledName) {
+      name = labeledName[1];
+    } else if (nearSidAfter) {
+      name = nearSidAfter[1];
+    } else if (nearSidBefore) {
+      name = nearSidBefore[1];
+    } else if (cleanText && cleanText.length < 300) {
+      const stripped = cleanText
+        .replace(/\b[1-3][0-1][0-9][0-3][0-9]\b/g, ' ')
+        .replace(/[1-3]\s*학년\s*[0-9]{1,2}\s*반/g, ' ')
+        .trim();
+      const tokens = stripped.split(/[\s,/-|]+/).filter(Boolean);
+      const nameToken = tokens.find(t => /^[가-힣]{2,4}$/.test(t) && !/^(보고서|소감문|감상문|활동지|발표자료|과제물|수행평가|탐구|조사|독도|사회|역사|지리|과학|국어|주제|제목|학번|이름)$/.test(t));
+      if (nameToken) name = nameToken;
+    }
+
+    const coAuthors = [];
+    if (uniqueSids.length > 1) {
+      uniqueSids.forEach(sid => {
+        const nmMatch = fullSource.match(new RegExp(sid + '\\s*([가-힣]{2,4})'))
+                     || fullSource.match(new RegExp('([가-힣]{2,4})\\s*' + sid));
+        coAuthors.push({
+          studentId: sid,
+          name: nmMatch ? nmMatch[1] : '',
+          role: sid === studentId ? '첫 번째 학번' : '문서 내 다른 학번'
+        });
+      });
+    }
+
+    let rawTopic = '';
+    const titleLine = cleanText.match(/(?:제목|주제)\s*[:：]\s*([^\n\r]+)/);
+    if (titleLine) {
+      rawTopic = titleLine[1].trim();
+    } else if (cleanText) {
+      const lines = cleanText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      for (const line of lines) {
+        let candidate = line
+          .replace(/\b[1-3][0-1][0-9][0-3][0-9]\b/g, ' ')
+          .replace(/(?:제출자|작성자|이름|성명|학번|학년|반)\s*[:：]?\s*[가-힣0-9]*/g, ' ');
+        if (name) candidate = candidate.replace(new RegExp(name, 'g'), ' ');
+        candidate = candidate.replace(/\s+/g, ' ').trim();
+        if (candidate.length >= 2) {
+          rawTopic = candidate;
+          break;
+        }
+      }
+    }
+    if (!rawTopic) {
+      rawTopic = origName.replace(/\.[^.]+$/, '');
+    }
+    rawTopic = rawTopic.slice(0, 20).trim();
+
+    let majorCategory = imageMode ? '이미지자료' : '일반문서';
+    if (/사회|지리|역사|독도|기후|인구|도시/.test(fullSource)) majorCategory = '사회탐구';
+    else if (/안전|교통|폭력|생활교육|규정/.test(fullSource)) majorCategory = '생활안전';
+    else if (/과학|실험|탐사|현미경/.test(fullSource)) majorCategory = '과학탐구';
+    else if (/국어|독후|문학|에세이/.test(fullSource)) majorCategory = '국어독서';
+
+    let docType = imageMode ? '사진·이미지' : '과제물';
+    if (/소감문|느낀\s*점|감상문/.test(fullSource)) docType = '소감문';
+    else if (/탐구\s*보고서|조사\s*보고서|보고서/.test(fullSource)) docType = '보고서';
+    else if (/발표|슬라이드|ppt/i.test(fullSource)) docType = '발표자료';
+    else if (/활동지/.test(fullSource)) docType = '활동지';
+
+    let classRoom = '';
+    const classMatch = fullSource.match(/([1-3])\s*학년\s*([1-9][0-9]?)\s*반/);
+    if (classMatch) classRoom = `${classMatch[1]}학년${classMatch[2]}반`;
+    else if (studentId) classRoom = `${studentId[0]}학년${parseInt(studentId.slice(1, 3), 10)}반`;
+
+    let groupName = '';
+    const groupNumMatch = fullSource.match(/([1-9][0-9]?)\s*(?:모둠|조)/);
+    const groupLabelMatch = fullSource.match(/(?:모둠명|모둠이름|팀명)\s*[:：]?\s*([가-힣A-Za-z0-9_]{2,12})/);
+    if (groupLabelMatch) groupName = groupLabelMatch[1].trim();
+    else if (groupNumMatch) groupName = `${groupNumMatch[1]}모둠`;
+
+    const extracted = {
+      studentId,
+      name,
+      groupName,
+      coAuthors: [studentId, name].filter(Boolean).join(' ') || '',
+      topic: rawTopic,
+      docType,
+      majorCategory,
+      schoolYear: `${detectedYYYY}학년도`,
+      yearYYYY: detectedYYYY,
+      classRoom,
+      dateYYMMDD: `${yy}${mm}${dd}`,
+      purpose: /동아리/.test(fullSource) ? '동아리활동' : '수행평가'
+    };
+
+    state.customItems.forEach(ci => {
+      const m = fullSource.match(new RegExp(ci.label + '\\s*[:：]\\s*([^\\n\\r,]+)'));
+      extracted[ci.id] = m ? m[1].trim().slice(0, 15) : '';
+    });
+
+    let reason = '';
+    let isWarn = false;
+    if (imageMode && !cleanText) {
+      reason = '사유: 이미지 파일은 Gemini AI 연결 시 본문·손글씨 판독 가능';
+      isWarn = true;
+    } else if (!cleanText) {
+      reason = '사유: 본문 텍스트를 읽지 못해 파일명 기준으로 추정함';
+      isWarn = true;
+    } else if (uniqueSids.length > 1) {
+      reason = `사유: 학번 ${uniqueSids.length}개 혼재 — 첫 학번(${studentId}) 선택됨 (후보 확인 필요)`;
+      isWarn = true;
+    } else if (!studentId || !name) {
+      const missingParts = [!studentId ? '학번' : '', !name ? '이름' : ''].filter(Boolean).join('·');
+      reason = `사유: 본문에서 ${missingParts} 정보를 찾지 못함`;
+      isWarn = true;
+    } else {
+      reason = `근거: 본문에서 제출자(${studentId} ${name})와 주제 확인`;
+      isWarn = false;
+    }
+
+    const initialMembers = (studentId || name) ? [{ studentId, name }] : [];
+    return {
+      extracted,
+      coAuthors,
+      members: initialMembers,
+      selectedTeam: initialMembers,
+      reason,
+      isWarn,
+      sourceMode: 'local'
+    };
+  }
+
+  function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  function classifyAiError(err) {
+    if (err.name === 'AbortError') return '응답 시간 초과(35초)';
+    const status = err.httpStatus;
+    if (status === 400) return 'API 키 형식·요청 오류(400)';
+    if (status === 401) return 'API 키가 유효하지 않음(401) — 키 재발급·공백 확인 필요';
+    if (status === 403) return 'API 키 권한·도메인 차단(403)';
+    if (status === 404) return '모델 미지원·이름 확인 필요(404)';
+    if (status === 429) return '무료 호출 한도 초과(429)';
+    if (status >= 500) return `Google 서버 일시 장애(${status})`;
+    if (err instanceof TypeError) return '네트워크·방화벽 차단';
+    return err.message || '알 수 없는 오류';
+  }
+
+  async function extractWithGemini(docRecord) {
+    if (!state.apiKey) throw new Error('API 키 없음');
+
+    const schemaProps = {
+      primaryStudentId: { type: 'STRING' },
+      primaryName: { type: 'STRING' },
+      groupName: { type: 'STRING' },
+      topic: { type: 'STRING' },
+      docType: { type: 'STRING' },
+      majorCategory: { type: 'STRING' },
+      schoolYear: { type: 'STRING' },
+      yearYYYY: { type: 'STRING' },
+      classRoom: { type: 'STRING' },
+      dateYYMMDD: { type: 'STRING' },
+      purpose: { type: 'STRING' },
+      mentionedPeople: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            studentId: { type: 'STRING' },
+            name: { type: 'STRING' },
+            role: { type: 'STRING' }
+          }
+        }
+      },
+      decisionReason: { type: 'STRING' },
+      isAmbiguous: { type: 'BOOLEAN' }
+    };
+
+    state.customItems.forEach(ci => {
+      schemaProps[ci.id] = { type: 'STRING' };
+    });
+
+    const customGuide = state.customItems.map(ci => `- ${ci.id} (${ci.label}): ${ci.prompt}`).join('\n');
+
+    const promptText = [
+      '당신은 학교 과제·활동 문서를 스캔해 [실제 주 제작자(제출자)]와 [핵심 주제]를 판별하는 전문가입니다.',
+      '규칙:',
+      '1. 문서에 모둠원 여러 명의 학번·이름이 나열되어 있거나, 조사 대상 인물·인터뷰 대상자 이름이 등장해도 문맥(작성자 표기, 역할 분담, 소감 주체, 최종 제출 표기)을 읽고 이 결과물의 주 제작자(제출자) 1명만 primaryStudentId, primaryName에 넣으세요.',
+      '2. 함께 언급된 다른 학생(모둠원 등)이 있으면 mentionedPeople 배열에 학번·이름·역할을 모두 담으세요. 역사 인물이나 조사 대상은 제외하세요.',
+      '3. 누가 주 제작자인지 문맥상 확신할 수 없거나 여러 학생이 동등하게만 적혀 있으면 isAmbiguous를 true로 설정하세요.',
+      '4. 근거 없는 추측은 금지하며, 없는 정보는 빈 문자열("")로 두세요.',
+      '5. decisionReason에는 왜 이 사람을 주 제작자로 선정했는지(또는 왜 불분명한지) 한국어 한 줄(30자 내외)로 간결하게 적으세요.',
+      customGuide ? `추가 사용자 정의 항목:\n${customGuide}` : '',
+      `원본 파일명: ${docRecord.origName}`,
+      docRecord.contentText
+        ? `문서 본문 발췌:\n${buildContextualExcerpt(docRecord.contentText)}`
+        : '본문 텍스트가 없거나 이미지입니다. 첨부된 이미지를 직접 판독하세요.'
+    ].filter(Boolean).join('\n');
+
+    const parts = [{ text: promptText }];
+    if (docRecord.isImage && docRecord.fileObj) {
+      const prepared = await prepareImageForAi(docRecord.fileObj);
+      parts.push({ inlineData: { mimeType: prepared.mimeType, data: prepared.data } });
+    }
+
+    const candidateModels = [];
+    const pushUniqueModel = m => {
+      const clean = (m || '').trim().replace(/^models\//, '');
+      if (clean && clean !== '__auto__' && clean !== '__custom__' && !candidateModels.includes(clean)) {
+        candidateModels.push(clean);
+      }
+    };
+
+    if (state.model === '__auto__') {
+      if (lastWorkingModel) pushUniqueModel(lastWorkingModel);
+      FALLBACK_MODEL_CANDIDATES.forEach(pushUniqueModel);
+      discoveredModels.forEach(pushUniqueModel);
+    } else {
+      pushUniqueModel(state.model === '__custom__' ? (state.customModel || 'gemini-2.5-flash') : state.model);
+      if (state.fallbackModelsOnFail) {
+        if (lastWorkingModel) pushUniqueModel(lastWorkingModel);
+        FALLBACK_MODEL_CANDIDATES.forEach(pushUniqueModel);
+        discoveredModels.forEach(pushUniqueModel);
+      }
+    }
+
+    async function callSingleModel(modelName, attempt = 0) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: schemaProps
+              }
+            }
+          })
+        });
+
+        if (response.status === 429 && candidateModels.length === 1 && attempt < 2) {
+          clearTimeout(timer);
+          await sleep(2500 * (attempt + 1));
+          return callSingleModel(modelName, attempt + 1);
+        }
+
+        if (!response.ok) {
+          const errText = await response.text();
+          const err = new Error(`HTTP ${response.status}: ${errText.slice(0, 120)}`);
+          err.httpStatus = response.status;
+          throw err;
+        }
+
+        const data = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('빈 AI 응답');
+        return JSON.parse(rawText);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    let parsed = null;
+    let succeededModel = '';
+    let lastErr = null;
+    const triedLogs = [];
+
+    for (let i = 0; i < candidateModels.length; i++) {
+      const mName = candidateModels[i];
+      try {
+        setProgress(`AI 모델 시도 중 (${i + 1}/${candidateModels.length}): ${mName}`, docRecord.origName, true);
+        parsed = await callSingleModel(mName);
+        succeededModel = mName;
+        break;
+      } catch (err) {
+        lastErr = err;
+        triedLogs.push(`${mName}(${err.httpStatus || '오류'})`);
+        if (err.httpStatus === 401 || /API_KEY_INVALID|API key not valid/i.test(err.message || '')) {
+          throw err;
+        }
+      }
+    }
+
+    if (!parsed && (state.model === '__auto__' || state.fallbackModelsOnFail) && discoveredModels.length === 0) {
+      const liveModels = await fetchAvailableModels(true);
+      for (const mName of liveModels) {
+        if (candidateModels.includes(mName)) continue;
+        try {
+          setProgress(`키 허용 모델 추가 시도: ${mName}`, docRecord.origName, true);
+          parsed = await callSingleModel(mName);
+          succeededModel = mName;
+          break;
+        } catch (err) {
+          lastErr = err;
+          triedLogs.push(`${mName}(${err.httpStatus || '오류'})`);
+        }
+      }
+    }
+
+    if (!parsed) {
+      if (lastErr && triedLogs.length > 1) {
+        lastErr.message = `${classifyAiError(lastErr)} [시도: ${triedLogs.slice(0, 4).join(', ')}${triedLogs.length > 4 ? ' 외' : ''}]`;
+      }
+      throw lastErr || new Error('사용 가능한 Gemini 모델 없음');
+    }
+
+    if (succeededModel && lastWorkingModel !== succeededModel) {
+      lastWorkingModel = succeededModel;
+      updateAiStatusUI();
+    }
+
+    const localBase = analyzeContentLocally(docRecord.origName, docRecord.contentText, docRecord.isImage).extracted;
+    const primarySid = (parsed.primaryStudentId || '').trim();
+    const primaryNm = (parsed.primaryName || '').trim();
+    const merged = {
+      ...localBase,
+      studentId: primarySid,
+      name: primaryNm,
+      groupName: (parsed.groupName || localBase.groupName || '').trim(),
+      coAuthors: [primarySid, primaryNm].filter(Boolean).join(' ') || '',
+      topic: (parsed.topic || localBase.topic || '').trim(),
+      docType: (parsed.docType || localBase.docType || '').trim(),
+      majorCategory: (parsed.majorCategory || localBase.majorCategory || '').trim(),
+      schoolYear: (parsed.schoolYear || localBase.schoolYear || '').trim(),
+      yearYYYY: (parsed.yearYYYY || localBase.yearYYYY || '').trim(),
+      classRoom: (parsed.classRoom || localBase.classRoom || '').trim(),
+      dateYYMMDD: (parsed.dateYYMMDD || localBase.dateYYMMDD || '').trim(),
+      purpose: (parsed.purpose || localBase.purpose || '').trim()
+    };
+
+    state.customItems.forEach(ci => {
+      if (parsed[ci.id] !== undefined && parsed[ci.id] !== null) {
+        merged[ci.id] = String(parsed[ci.id]).trim();
+      }
+    });
+
+    const coAuthors = Array.isArray(parsed.mentionedPeople)
+      ? parsed.mentionedPeople.filter(p => p && (p.name || p.studentId))
+      : [];
+
+    const autoTeam = [];
+    if (primarySid || primaryNm) {
+      autoTeam.push({ studentId: primarySid, name: primaryNm });
+    }
+    coAuthors.forEach(p => {
+      const pSid = (p.studentId || '').trim();
+      const pNm = (p.name || '').trim();
+      const roleStr = (p.role || '').trim();
+      const isCoCreator = /공동|모둠|조원|팀원|발표|작성|제작/.test(roleStr) || (!parsed.isAmbiguous && coAuthors.length > 0 && coAuthors.length <= 4);
+      const already = autoTeam.some(m => (pSid && m.studentId === pSid) || (!pSid && pNm && m.name === pNm));
+      if (isCoCreator && !already && (pSid || pNm)) {
+        autoTeam.push({ studentId: pSid, name: pNm });
+      }
+    });
+
+    const missingCore = !merged.studentId || !merged.name;
+    const isWarn = Boolean(parsed.isAmbiguous || missingCore);
+    const aiReason = (parsed.decisionReason || '').trim();
+    const modelTag = succeededModel ? ` [${succeededModel}]` : '';
+    const coNote = autoTeam.length > 1 ? ` · 공동제작 ${autoTeam.length}명 자동반영` : '';
+    const reason = isWarn
+      ? `사유: ${aiReason || '주 제작자 또는 학번·이름 확인 필요'}${coNote}${modelTag}`
+      : `근거: ${aiReason || `문맥상 주 제작자(${merged.studentId} ${merged.name}) 확인`}${coNote}${modelTag}`;
+
+    return {
+      extracted: merged,
+      coAuthors,
+      members: autoTeam,
+      selectedTeam: autoTeam,
+      reason,
+      isWarn,
+      sourceMode: 'ai',
+      usedModel: succeededModel
+    };
+  }
+
+  async function analyzeSingleDoc(docRecord, preferAi = true) {
+    const localRes = analyzeContentLocally(docRecord.origName, docRecord.contentText, docRecord.isImage);
+    Object.assign(docRecord, localRes);
+
+    if (preferAi && state.apiKey) {
+      try {
+        const aiRes = await extractWithGemini(docRecord);
+        Object.assign(docRecord, aiRes);
+      } catch (err) {
+        console.warn('AI 분석 실패 → 로컬 전환:', err);
+        docRecord.sourceMode = 'local';
+        docRecord.isWarn = true;
+        docRecord.reason = `실패: ${classifyAiError(err)} → 로컬 결과 사용`;
+      }
+    }
+  }
+
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+
+    const shouldUseAi = Boolean(state.apiKey && state.autoAiOnUpload);
+    const total = files.length;
+    let completed = 0;
+
+    setProgress(shouldUseAi ? '문맥 분석 대기 중...' : '파일 읽는 중...', `0 / ${total}`, true);
+
+    const newRecords = new Array(total);
+    let cursor = 0;
+    const concurrency = shouldUseAi ? 1 : 5;
+
+    async function worker() {
+      while (cursor < total) {
+        const idx = cursor++;
+        const file = files[idx];
+        const ext = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : 'txt';
+        const imgFlag = isImageFile(file);
+        const contentText = await extractTextFromFile(file);
+
+        const docRecord = {
+          id: 'doc_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+          fileObj: file,
+          origName: file.name,
+          ext,
+          isImage: imgFlag,
+          contentText,
+          extracted: {},
+          coAuthors: [],
+          members: [],
+          selectedTeam: [],
+          reason: '',
+          isWarn: false,
+          customName: '',
+          sourceMode: 'local',
+          selected: false,
+          isEditing: false
+        };
+
+        await analyzeSingleDoc(docRecord, shouldUseAi);
+        newRecords[idx] = docRecord;
+        completed++;
+        setProgress(
+          shouldUseAi ? `Gemini AI 판독 중: ${file.name}` : `로컬 분석 중: ${file.name}`,
+          `${completed} / ${total}`,
+          true
+        );
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(concurrency, total) }, () => worker()));
+
+    state.uploadedDocs.push(...newRecords);
+    document.getElementById('fileInput').value = '';
+    reanalyzeAll();
+    setProgress(`완료: ${total}개 파일 판독됨`, `${total} / ${total}`, true);
+    setTimeout(() => setProgress('', '', false), 3500);
+  }
+
+  async function runAiAnalysisOnAll() {
+    if (!state.uploadedDocs.length) return alert('먼저 파일을 업로드해 주세요.');
+    if (!state.apiKey) return alert('먼저 Gemini API 키를 입력해 주세요.');
+
+    const btn = document.getElementById('reanalyzeAiBtn');
+    btn.disabled = true;
+    const total = state.uploadedDocs.length;
+    let completed = 0;
+
+    setProgress('전체 문서 AI 재분석 중...', `0 / ${total}`, true);
+
+    try {
+      for (const doc of state.uploadedDocs) {
+        await analyzeSingleDoc(doc, true);
+        completed++;
+        setProgress(`AI 재분석 중: ${doc.origName}`, `${completed} / ${total}`, true);
+      }
+      reanalyzeAll();
+      setProgress(`전체 ${total}개 파일 AI 재분석 완료`, `${total} / ${total}`, true);
+      setTimeout(() => setProgress('', '', false), 3500);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function toggleSelectDoc(docId, checked) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (doc) doc.selected = checked;
+    updateSelectionToolbar();
+  }
+
+  function toggleSelectAll(checked) {
+    const onlyMissing = document.getElementById('filterOnlyMissing').checked;
+    state.uploadedDocs.forEach(doc => {
+      const needsAttention = doc.isWarn || !doc.extracted.studentId || !doc.extracted.name;
+      if (!onlyMissing || needsAttention) {
+        doc.selected = checked;
+      }
+    });
+    renderResults();
+  }
+
+  function updateSelectionToolbar() {
+    const selectedCount = state.uploadedDocs.filter(d => d.selected).length;
+    const delBtn = document.getElementById('deleteSelectedBtn');
+    if (delBtn) {
+      delBtn.textContent = `🗑️ 선택 삭제 (${selectedCount})`;
+      delBtn.disabled = selectedCount === 0;
+    }
+    const selectAllCb = document.getElementById('selectAllCheckbox');
+    if (selectAllCb) {
+      selectAllCb.checked = state.uploadedDocs.length > 0 && selectedCount === state.uploadedDocs.length;
+    }
+  }
+
+  function deleteSelectedDocs() {
+    const selectedCount = state.uploadedDocs.filter(d => d.selected).length;
+    if (!selectedCount) return;
+    if (!confirm(`선택한 ${selectedCount}개 파일을 목록에서 삭제할까요?`)) return;
+    state.uploadedDocs = state.uploadedDocs.filter(d => !d.selected);
+    reanalyzeAll();
+  }
+
+  function selectCandidateOwner(docId, studentId, name) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    const sid = (studentId || '').trim();
+    const nm = (name || '').trim();
+    if (sid) doc.extracted.studentId = sid;
+    if (nm) doc.extracted.name = nm;
+    if (sid && sid.length >= 4) {
+      doc.extracted.classRoom = `${sid[0]}학년${parseInt(sid.slice(1, 3), 10)}반`;
+    }
+    doc.members = (sid || nm) ? [{ studentId: sid, name: nm }] : [];
+    doc.selectedTeam = doc.members;
+    doc.isWarn = !doc.extracted.studentId || !doc.extracted.name;
+    doc.reason = `근거: 사용자가 주 제작자(${doc.extracted.studentId} ${doc.extracted.name}) 직접 확정`;
+    reanalyzeAll();
+  }
+
+  function addCoAuthorCandidate(docId, studentId, name) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    ensureDocMembers(doc);
+    const sid = (studentId || '').trim();
+    const nm = (name || '').trim();
+    if (!sid && !nm) return;
+
+    const exists = doc.members.some(m =>
+      (sid && m.studentId === sid) || (!sid && nm && m.name === nm)
+    );
+    if (!exists) {
+      doc.members.push({ studentId: sid, name: nm });
+    }
+    doc.selectedTeam = doc.members;
+
+    if (!doc.extracted.studentId && sid) doc.extracted.studentId = sid;
+    if (!doc.extracted.name && nm) doc.extracted.name = nm;
+    doc.isWarn = !doc.extracted.studentId || !doc.extracted.name;
+    doc.reason = `근거: 공동 제작자 ${doc.members.length}명 반영됨`;
+    reanalyzeAll();
+  }
+
+  function resetTeamToLead(docId) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    const sid = (doc.extracted.studentId || '').trim();
+    const nm = (doc.extracted.name || '').trim();
+    doc.members = (sid || nm) ? [{ studentId: sid, name: nm }] : [];
+    doc.selectedTeam = doc.members;
+    doc.reason = `근거: 공동 제작자 목록 초기화 (${sid} ${nm} 단일 기준)`;
+    reanalyzeAll();
+  }
+
+  function quickFixIdentity(docId, field, value) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    ensureDocMembers(doc);
+    doc.extracted[field] = value.trim();
+    if (field === 'studentId' && value.trim().length >= 4 && !doc.extracted.classRoom) {
+      const sid = value.trim();
+      doc.extracted.classRoom = `${sid[0]}학년${parseInt(sid.slice(1, 3), 10)}반`;
+    }
+    const sid = (doc.extracted.studentId || '').trim();
+    const nm = (doc.extracted.name || '').trim();
+    if (sid || nm) {
+      if (!doc.members.length) {
+        doc.members = [{ studentId: sid, name: nm }];
+      } else {
+        doc.members[0] = {
+          studentId: sid || doc.members[0].studentId || '',
+          name: nm || doc.members[0].name || ''
+        };
+      }
+      doc.selectedTeam = doc.members;
+    }
+    if (doc.extracted.studentId && doc.extracted.name) {
+      doc.isWarn = false;
+      doc.reason = `근거: 누락 정보(${doc.extracted.studentId} ${doc.extracted.name}) 보완 완료`;
+    }
+    reanalyzeAll();
+  }
+
+  function toggleEditDoc(docId) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    doc.isEditing = !doc.isEditing;
+    renderResults();
+  }
+
+  function removeTeamMember(docId, memberIdx) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    ensureDocMembers(doc);
+    doc.members.splice(memberIdx, 1);
+    doc.selectedTeam = doc.members;
+    if (doc.members.length >= 1) {
+      doc.extracted.studentId = doc.members[0].studentId || doc.extracted.studentId;
+      doc.extracted.name = doc.members[0].name || doc.extracted.name;
+    }
+    doc.reason = `근거: 공동작업자 명단 수정됨 (${doc.members.length}명)`;
+    reanalyzeAll();
+  }
+
+  function addManualTeamMember(docId) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    ensureDocMembers(doc);
+    const sidEl = document.getElementById(`add-co-sid-${docId}`);
+    const nmEl = document.getElementById(`add-co-nm-${docId}`);
+    const sid = (sidEl ? sidEl.value : '').trim();
+    const nm = (nmEl ? nmEl.value : '').trim();
+    if (!sid && !nm) return alert('추가할 학번 또는 이름을 입력해 주세요.');
+
+    doc.members.push({ studentId: sid, name: nm });
+    doc.selectedTeam = doc.members;
+    if (!doc.extracted.studentId && sid) doc.extracted.studentId = sid;
+    if (!doc.extracted.name && nm) doc.extracted.name = nm;
+    doc.isWarn = !doc.extracted.studentId || !doc.extracted.name;
+    doc.reason = `근거: 공동작업자 ${doc.members.length}명 반영됨`;
+    reanalyzeAll();
+  }
+
+  function saveEditedDoc(docId) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    ensureDocMembers(doc);
+    const sid = (document.getElementById(`edit-sid-${docId}`)?.value || '').trim();
+    const nm = (document.getElementById(`edit-nm-${docId}`)?.value || '').trim();
+    const tp = (document.getElementById(`edit-tp-${docId}`)?.value || '').trim();
+    const dt = (document.getElementById(`edit-dt-${docId}`)?.value || '').trim();
+    const gr = (document.getElementById(`edit-gr-${docId}`)?.value || '').trim();
+
+    doc.extracted.studentId = sid;
+    doc.extracted.name = nm;
+    doc.extracted.groupName = gr;
+    if (tp) doc.extracted.topic = tp;
+    if (dt) doc.extracted.docType = dt;
+    if (sid && sid.length >= 4 && !doc.extracted.classRoom) {
+      doc.extracted.classRoom = `${sid[0]}학년${parseInt(sid.slice(1, 3), 10)}반`;
+    }
+
+    if (doc.members.length > 0) {
+      doc.members[0] = { studentId: sid, name: nm };
+    } else if (sid || nm) {
+      doc.members = [{ studentId: sid, name: nm }];
+    }
+    doc.selectedTeam = doc.members;
+
+    doc.isEditing = false;
+    doc.isWarn = !doc.extracted.studentId || !doc.extracted.name;
+    doc.reason = `근거: 수동 수정 완료 (${formatCoAuthorsString(doc)})`;
+    reanalyzeAll();
+  }
+
+  function onZipGroupChange() {
+    state.zipGroupBy = document.getElementById('zipGroupBySelect').value;
+    saveState();
+    renderResults();
+  }
+
+  function getDocFolderName(doc) {
+    if (state.zipGroupBy === 'none') return '';
+    const val = (doc.extracted[state.zipGroupBy] || '').trim();
+    return sanitizeFileName(val) || '미분류';
+  }
+
+  function deduplicateFileNames() {
+    const used = new Map();
+    state.uploadedDocs.forEach(doc => {
+      const folder = getDocFolderName(doc);
+      const fullKey = folder ? `${folder}/${doc.customName}` : doc.customName;
+      if (used.has(fullKey)) {
+        const count = used.get(fullKey) + 1;
+        used.set(fullKey, count);
+        const dotIdx = doc.customName.lastIndexOf('.');
+        doc.customName = dotIdx > 0
+          ? `${doc.customName.slice(0, dotIdx)}_${count}${doc.customName.slice(dotIdx)}`
+          : `${doc.customName}_${count}`;
+      } else {
+        used.set(fullKey, 1);
+      }
+    });
+  }
+
+  /* 규칙 재적용 시 원본 members 배열을 보존하고 대표 학번/이름과 새 파일명을 재조립 */
+  function reanalyzeAll(showFeedback = false) {
+    state.uploadedDocs.forEach((doc, idx) => {
+      ensureDocMembers(doc);
+      if (doc.members.length > 0) {
+        const leadSid = (doc.members[0].studentId || '').trim();
+        const leadNm = (doc.members[0].name || '').trim();
+        if (leadSid) doc.extracted.studentId = leadSid;
+        if (leadNm) doc.extracted.name = leadNm;
+      }
+      applyRosterCrossCheck(doc);
+      if (doc.rosterAutoFilled && doc.extracted.studentId && doc.extracted.name) {
+        doc.isWarn = false;
+        doc.reason = `근거: 명렬표 대조로 누락 항목(${doc.extracted.studentId} ${doc.extracted.name}) 자동 보완`;
+      }
+      doc.extracted.coAuthors = formatCoAuthorsString(doc);
+      doc.customName = buildFileName(doc, doc.ext, idx);
+    });
+    deduplicateFileNames();
+    renderRosterDashboard();
+    renderResults();
+    if (showFeedback) {
+      if (!state.uploadedDocs.length) {
+        alert('먼저 파일을 업로드해 주세요.');
+      } else {
+        setProgress(`현재 규칙으로 ${state.uploadedDocs.length}개 파일명을 다시 생성했습니다.`, `${state.uploadedDocs.length} / ${state.uploadedDocs.length}`, true);
+        setTimeout(() => setProgress('', '', false), 2500);
+      }
+    }
+  }
+
+  function updateDocName(docId, val) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (doc) doc.customName = val;
+  }
+
+  function renderResults() {
+    const card = document.getElementById('resultCard');
+    const tbody = document.getElementById('resultBody');
+    if (!state.uploadedDocs.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+
+    const onlyMissing = document.getElementById('filterOnlyMissing').checked;
+    let warnCount = 0;
+
+    state.uploadedDocs.forEach(doc => {
+      const missingCore = !doc.extracted.studentId || !doc.extracted.name;
+      if (doc.isWarn || missingCore) warnCount++;
+    });
+
+    document.getElementById('docCountBadge').textContent = `총 ${state.uploadedDocs.length}건`;
+    const warnBadge = document.getElementById('warnCountBadge');
+    if (warnCount > 0) {
+      warnBadge.style.display = 'inline-block';
+      warnBadge.textContent = `확인 필요 ${warnCount}건`;
+    } else {
+      warnBadge.style.display = 'none';
+    }
+
+    const rowsHtml = state.uploadedDocs.map((doc, idx) => {
+      ensureDocMembers(doc);
+      const e = doc.extracted;
+      const missingSid = !e.studentId;
+      const missingName = !e.name;
+      const needsAttention = doc.isWarn || missingSid || missingName;
+
+      if (onlyMissing && !needsAttention) return '';
+
+      const ownerHtml = (missingSid && missingName)
+        ? `<span class="pill pill-miss">⚠️ 주 제작자 미확인</span>`
+        : `<span class="pill pill-owner">👤 ${e.studentId || '학번없음'} ${e.name || '이름없음'}</span>`;
+
+      const hasMultiTeam = doc.members.length > 1;
+      const coHtml = hasMultiTeam
+        ? `<span class="pill pill-co">👥 공동 ${doc.members.length}명 (${e.coAuthors})</span>`
+        : '';
+
+      const topicHtml = `<span class="pill pill-topic">📌 ${e.topic || '주제미확인'}</span>`;
+      const typeHtml = e.docType ? `<span class="pill">${e.docType}</span>` : '';
+      const matchedHtml = doc.rosterMatched ? `<span class="pill pill-matched">✔ 명렬표일치</span>` : '';
+
+      const teamSet = new Set(
+        doc.members.map(m => `${(m.studentId || '').trim()}|${(m.name || '').trim()}`)
+      );
+      const otherCands = (doc.coAuthors || []).filter(c => {
+        const cSid = (c.studentId || '').trim();
+        const cNm = (c.name || '').trim();
+        const isCurrentLead = (!cSid || cSid === e.studentId) && (!cNm || cNm === e.name);
+        const alreadyInTeam = teamSet.has(`${cSid}|${cNm}`);
+        return !isCurrentLead || !alreadyInTeam;
+      });
+
+      const candHtml = (otherCands.length || hasMultiTeam) ? `
+        <div class="candidate-row">
+          ${otherCands.length ? `<span>후보:</span>` : ''}
+          ${otherCands.map(c => {
+            const cSid = (c.studentId || '').trim();
+            const cNm = (c.name || '').trim();
+            const alreadyInTeam = teamSet.has(`${cSid}|${cNm}`);
+            return `
+              <span class="cand-group" title="${c.role || ''}">
+                <button class="cand-btn" onclick="selectCandidateOwner('${doc.id}', '${cSid}', '${cNm}')">
+                  ${cSid} ${cNm} 전환
+                </button>
+                ${!alreadyInTeam ? `<button class="cand-add-btn" onclick="addCoAuthorCandidate('${doc.id}', '${cSid}', '${cNm}')">+ 공동</button>` : ''}
+              </span>
+            `;
+          }).join('')}
+          ${hasMultiTeam ? `<button class="cand-reset-btn" onclick="resetTeamToLead('${doc.id}')">공동 초기화</button>` : ''}
+        </div>
+      ` : '';
+
+      const quickFixHtml = (missingSid || missingName) ? `
+        <div class="inline-fix">
+          ${missingSid ? `<input type="text" placeholder="학번 입력" onchange="quickFixIdentity('${doc.id}', 'studentId', this.value)" />` : ''}
+          ${missingName ? `<input type="text" placeholder="이름 입력" onchange="quickFixIdentity('${doc.id}', 'name', this.value)" />` : ''}
+        </div>
+      ` : '';
+
+      const reasonHtml = doc.reason
+        ? `<div class="reason-line ${needsAttention ? 'reason-warn' : 'reason-ok'}">${doc.reason}</div>`
+        : '';
+
+      const editBtnHtml = `<button class="sm" style="margin-top:7px;" onclick="toggleEditDoc('${doc.id}')">${doc.isEditing ? '✖ 닫기' : '✏️ 수정'}</button>`;
+      const teamList = doc.members;
+      const editPanelHtml = doc.isEditing ? `
+        <div class="edit-panel">
+          <div class="edit-panel-grid">
+            <label>대표 학번
+              <input type="text" id="edit-sid-${doc.id}" value="${(e.studentId || '').replace(/"/g, '&quot;')}" />
+            </label>
+            <label>대표 이름
+              <input type="text" id="edit-nm-${doc.id}" value="${(e.name || '').replace(/"/g, '&quot;')}" />
+            </label>
+            <label>핵심 주제
+              <input type="text" id="edit-tp-${doc.id}" value="${(e.topic || '').replace(/"/g, '&quot;')}" />
+            </label>
+            <label>문서 형식
+              <input type="text" id="edit-dt-${doc.id}" value="${(e.docType || '').replace(/"/g, '&quot;')}" />
+            </label>
+            <label>모둠 (모둠번호·모둠명)
+              <input type="text" id="edit-gr-${doc.id}" placeholder="예: 3모둠" value="${(e.groupName || '').replace(/"/g, '&quot;')}" />
+            </label>
+          </div>
+          <div class="team-chip-list">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">공동작업자:</span>
+            ${teamList.length ? teamList.map((m, mIdx) => `
+              <span class="team-member-chip">
+                ${(m.studentId || '')} ${(m.name || '')}
+                <button type="button" onclick="removeTeamMember('${doc.id}', ${mIdx})" title="제거">×</button>
+              </span>
+            `).join('') : `<span style="font-size:0.8rem; color:var(--muted);">등록된 공동작업자 없음</span>`}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <input type="text" id="add-co-sid-${doc.id}" placeholder="추가 학번 (예: 10318)" style="width:125px; min-height:32px; padding:4px 8px; font-size:0.84rem;" />
+            <input type="text" id="add-co-nm-${doc.id}" placeholder="추가 이름 (예: 이서연)" style="width:115px; min-height:32px; padding:4px 8px; font-size:0.84rem;" />
+            <button type="button" class="sm" onclick="addManualTeamMember('${doc.id}')">+ 공동작업자 추가</button>
+            <button type="button" class="primary sm" onclick="saveEditedDoc('${doc.id}')">✔ 적용</button>
+          </div>
+        </div>
+      ` : '';
+
+      const modeTag = doc.sourceMode === 'ai'
+        ? `<span class="mini-tag tag-ai">AI · ${doc.usedModel || 'Gemini'}</span>`
+        : `<span class="mini-tag tag-local">로컬</span>`;
+
+      const folderName = getDocFolderName(doc);
+      const folderTag = folderName ? `<div class="folder-tag">📁 ${folderName}/</div>` : '';
+      const hasUnconfirmed = doc.customName.includes('미확인');
+
+      return `
+        <tr class="${needsAttention ? 'row-warn' : ''}">
+          <td style="text-align:center;">
+            <input type="checkbox" ${doc.selected ? 'checked' : ''} onchange="toggleSelectDoc('${doc.id}', this.checked)" />
+          </td>
+          <td style="white-space:nowrap; font-weight:700; color:var(--muted);">
+            ${idx + 1}
+          </td>
+          <td>
+            ${modeTag}<br/>
+            <strong style="word-break:break-all; color:#0f172a;">${doc.origName}</strong>
+          </td>
+          <td>
+            <div class="core-summary">
+              ${ownerHtml}
+              ${coHtml}
+              ${topicHtml}
+              ${typeHtml}
+              ${matchedHtml}
+            </div>
+            ${candHtml}
+            ${quickFixHtml}
+            ${reasonHtml}
+            ${editBtnHtml}
+            ${editPanelHtml}
+          </td>
+          <td>
+            ${folderTag}
+            <input class="name-input ${hasUnconfirmed ? 'warn-input' : ''}" type="text" value="${doc.customName}"
+              onchange="updateDocName('${doc.id}', this.value)" />
+          </td>
+          <td>
+            <button class="sm" onclick="downloadSingle('${doc.id}')">⬇ 저장</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.innerHTML = rowsHtml || `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">조건에 맞는 항목이 없습니다.</td></tr>`;
+    updateSelectionToolbar();
+  }
+
+  function downloadSingle(docId) {
+    const doc = state.uploadedDocs.find(d => d.id === docId);
+    if (!doc) return;
+    const url = URL.createObjectURL(doc.fileObj);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = doc.customName;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function downloadAllZip() {
+    if (!state.uploadedDocs.length) return alert('먼저 파일을 업로드해 주세요.');
+    const zip = new JSZip();
+    for (const doc of state.uploadedDocs) {
+      const folder = getDocFolderName(doc);
+      const path = folder ? `${folder}/${doc.customName}` : doc.customName;
+      zip.file(path, doc.fileObj);
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `정리된_파일묶음_${new Date().toISOString().slice(0,10)}.zip`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeCsvCell(val) {
+    const str = String(val === undefined || val === null ? '' : val);
+    return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+  }
+
+  function exportSubmissionCsv() {
+    if (!state.uploadedDocs.length && !state.rosterList.length) {
+      return alert('내보낼 데이터가 없습니다.');
+    }
+    const headers = ['연번', '상태', '학번', '이름', '공동제작자', '핵심주제', '문서형식', '원본파일명', '새파일명', '판독근거/사유'];
+    const rows = [headers];
+
+    state.uploadedDocs.forEach((doc, idx) => {
+      const e = doc.extracted;
+      const status = (doc.isWarn || !e.studentId || !e.name) ? '확인필요' : '완료';
+      rows.push([
+        idx + 1,
+        status,
+        e.studentId || '',
+        e.name || '',
+        e.coAuthors || '',
+        e.topic || '',
+        e.docType || '',
+        doc.origName,
+        doc.customName,
+        doc.reason || ''
+      ]);
+    });
+
+    if (state.rosterList.length) {
+      const submittedKeys = new Set();
+      state.uploadedDocs.forEach(doc => {
+        ensureDocMembers(doc);
+        if (doc.extracted.studentId) submittedKeys.add(`id:${doc.extracted.studentId.trim()}`);
+        if (doc.extracted.name) submittedKeys.add(`nm:${doc.extracted.name.trim()}`);
+        doc.members.forEach(m => {
+          if (m.studentId) submittedKeys.add(`id:${String(m.studentId).trim()}`);
+          if (m.name) submittedKeys.add(`nm:${String(m.name).trim()}`);
+        });
+      });
+      let extraIdx = state.uploadedDocs.length;
+      state.rosterList.forEach(s => {
+        const byId = s.studentId && submittedKeys.has(`id:${s.studentId}`);
+        const byNm = s.name && submittedKeys.has(`nm:${s.name}`);
+        if (!(byId || byNm)) {
+          extraIdx++;
+          rows.push([extraIdx, '미제출', s.studentId || '', s.name || '', '', '', '', '', '', '명렬표 기준 미제출']);
+        }
+      });
+    }
+
+    const csv = '\uFEFF' + rows.map(r => r.map(escapeCsvCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `제출_파일명_대장_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearUploadedDocs() {
+    if (!state.uploadedDocs.length) return;
+    if (!confirm('업로드된 파일 목록과 결과만 비울까요? (API 키·규칙·명렬표는 유지됩니다)')) return;
+    state.uploadedDocs = [];
+    document.getElementById('fileInput').value = '';
+    renderRosterDashboard();
+    renderResults();
+  }
+
+  function resetAllSettings() {
+    if (!confirm('API 키, 명렬표, 규칙 설정, 업로드 목록을 모두 초기 상태로 되돌릴까요?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+
+  function renderAll() {
+    renderPalette();
+    renderRuleStage();
+    renderRosterDashboard();
+    if (state.uploadedDocs.length) {
+      reanalyzeAll();
+    }
+  }
+
+  loadState();
+  renderAll();
+</script>
+</body>
+</html>
